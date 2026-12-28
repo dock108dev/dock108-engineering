@@ -7,6 +7,7 @@ queried. A completion must match the original session/call hash exactly.
 
 import hashlib
 import math
+import os
 import re
 from pathlib import Path
 import sqlite3
@@ -36,14 +37,22 @@ def record_error(db, session, now, kind):
         )
 
 
+def _codex_home():
+    home = Path(os.environ.get("CODEX_HOME", ""))
+    return home if home.is_absolute() else Path.home() / ".codex"
+
+
 def collect(db, session, native_path=None, now=None, force=False, batch_size=500):
     """Return newly recovered calls; update a per-thread incremental cursor."""
     if not isinstance(session, str) or not session:
         return []
-    if native_path is None and not re.fullmatch(r"[0-9a-f-]{36}", session):
-        return []
+    if native_path is None:
+        if not re.fullmatch(r"[0-9a-f-]{36}", session):
+            return []
+        native_path = _codex_home() / "thread_history_1.sqlite"
+    else:
+        native_path = Path(native_path)
     now = time.time() if now is None else now
-    native_path = Path(native_path or Path.home() / ".codex/thread_history_1.sqlite")
     state = db.execute(
         "SELECT ordinal,checked_at FROM history_cursors WHERE thread_id=?", (session,)
     ).fetchone()
@@ -119,7 +128,7 @@ def collect(db, session, native_path=None, now=None, force=False, batch_size=500
 
 def all_sessions(db, codex_home=None, now=None):
     """Report-time repair includes idle/finished threads; never emits advisories."""
-    home = Path(codex_home or Path.home() / ".codex")
+    home = Path(codex_home) if codex_home is not None else _codex_home()
     now = time.time() if now is None else now
     earliest = db.execute("SELECT min(started) FROM command_log").fetchone()[0]
     if earliest is None:

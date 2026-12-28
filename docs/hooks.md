@@ -32,6 +32,8 @@ Use the macOS Review hooks.command launcher or run `python3 -B ~/.codex/hooks/ob
 
 ## Scope and private data
 
+Callbacks and report refreshes read command history from `thread_history_1.sqlite`. Refreshes also read the thread index from `state_5.sqlite` in the same directory. Set `CODEX_HOME` to an absolute path for both processes. If it is unset, empty or relative, both use `~/.codex`. Relative values are never resolved against the project directory. Explicit `collect(native_path=...)` and `all_sessions(codex_home=...)` arguments take precedence. Missing data never triggers a search in another home.
+
 The [history adapter](../scripts/hook_reconcile.py) uses internal Codex SQLite metadata read-only. It requires exact tool identity, valid terminal metadata and a bounded scan for child attribution. Missing history, duplicate child identities or schema changes can limit coverage. The macOS child probe inspects eligible processes in memory and does not retain their environments. Local records include project and script names, timestamps, hashed identities, results and bounded command summaries. Test records have a 30-day ceiling and a 20,000-row pruning target. The shared ledger keeps whole run pairs with a 50,000-event target.
 
 Keep all generated configuration, personal classification rules, databases, reports, credentials, logs and trust records outside Git. The runtime accepts optional local settings and reviewed script rules. Defaults are in the [handler](../scripts/hook_slow_tests.py), [monitor](../scripts/hook_monitoring.py) and [child probe](../scripts/hook_launched_tests.py). Existing local values take precedence.
