@@ -27,7 +27,7 @@ class DistributionTests(unittest.TestCase):
     def test_standalone_prompts_link_to_shared_scope(self):
         catalog = (ROOT / "README.md").read_text().split("## Prompt catalog")[1].split("## Boundaries")[0]
         prompts = [name for name in LINK.findall(catalog) if name.endswith(".md") and "pilot" not in name]
-        self.assertIn("next_steps.md", prompts)
+        self.assertIn("github.md", prompts)
         for name in prompts:
             with self.subTest(prompt=name):
                 self.assertIn("playbook.md#scope-and-mode", LINK.findall(
@@ -49,7 +49,7 @@ class DistributionTests(unittest.TestCase):
     def test_workflow_routes_reach_exported_guidance(self):
         for destination, sources in (
             ("github.md", ("harness", "playbook", "docs", "ci")),
-            ("playbook.md#coordinate-and-resume", ("harness", "engineering-review", "next_steps")),
+            ("playbook.md#coordinate-and-resume", ("harness", "engineering-review")),
             ("product-verification.md#when-the-event-is-unavailable",
              ("harness", "playbook", "engineering-review", "testing")),
             ("engineering-review.md#trace-a-performance-problem",

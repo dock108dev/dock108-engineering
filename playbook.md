@@ -39,7 +39,7 @@ For an ordinary cleanup request with a clean working tree and no named scope or 
 
 ## Coordinate and resume
 
-For substantial work spanning people or sessions, use the project's existing record within [scope](#scope-and-mode). At a decision, integration, blocker or handoff, update what changed where the next engineer will look. Keep the objective and boundaries, latest owner decision, integrated revision and pending edits, dependencies, evidence and next useful action recoverable. Link to details. Avoid parallel trackers or a diary. In read-only mode return proposed updates in chat.
+For substantial work spanning people or sessions, use the project's existing record within [scope](#scope-and-mode). Where GitHub is authoritative, keep current decisions in the [issue and PR](github.md) and link supporting evidence there. At a decision, integration, blocker or handoff, update what changed where the next engineer will look. Keep the objective and boundaries, latest owner decision, integrated revision and pending edits, dependencies, evidence and next useful action recoverable. Link to details. Avoid parallel trackers or a diary. In read-only mode return proposed updates in chat.
 
 - **Lead the integration.** Assign ownership of overlapping files and shared contracts. Agree on dependencies and how to check the combined behavior. Distinguish a specialist's result from what landed. Resolve conflicting advice against the contract and a representative case. Integrate and verify across the boundary. Escalate only decisions that need the owner.
 - **On resumption**, check current instructions and corrections against the record, actual branch, diff and running candidate. Keep the latest decision visible and preserve history without reviving superseded proposals. Match each result to the inputs it covered. Recheck affected behavior after intervening changes, including previously failed attempts. Pick up at the first unresolved action.
@@ -47,7 +47,7 @@ For substantial work spanning people or sessions, use the project's existing rec
 
 ## Route the prompts
 
-When coordinating maintenance, consider all nine areas below and read only the selected prompts. A full audit considers every applicable area, including unchanged implementation. A clean tree does not narrow that request.
+When coordinating maintenance, consider all eight areas below and read only the selected prompts. A full audit considers every applicable area, including unchanged implementation. A clean tree does not narrow that request.
 
 A full audit can check documentation accuracy and decision ownership without tracing every reader journey or data set. Reserve the two end-to-end reviews above for explicit requests. Report the depth actually covered and any skipped inspection. A command check or a single traced flow cannot establish full review coverage.
 
@@ -61,9 +61,8 @@ A full audit can check documentation accuracy and decision ownership without tra
 | [Sources of truth](ssot.md) | Duplicated rules or configuration, conflicting ownership, parallel implementations, or a single decision that can gate another workflow. Also select for proposed removal of compatibility, recovery or apparently dormant paths |
 | [Test value, pruning, and selection](testing.md) | Tests or tested behavior affected by the scope, requested pruning, wasteful local execution, test-quality/tooling review, or a full audit; inspect independent contracts, assertion value, and available selection tools |
 | [CI design and efficiency](ci.md) | Workflows, build/test tooling, dependency/runtime changes affecting gates, requested CI review, or a full audit with an existing selector. Probe the planner even if unchanged |
-| [Next Steps](next_steps.md) | An identified Next Steps document whose status or remaining plan needs reconciliation within the request |
 
-Do not route exclusively by filename: follow affected behavior and shared dependencies. Use concrete reasons for skips, such as no persistent store or no identified Next Steps document. Distinguish not applicable from applicable but blocked/unverified.
+Do not route exclusively by filename: follow affected behavior and shared dependencies. Use concrete reasons for skips, such as no persistent store or no CI workflow. Distinguish not applicable from applicable but blocked/unverified.
 
 For recurring stalls or resource pressure, [trace the operation](engineering-review.md#trace-a-performance-problem). When an in-scope workflow can delay or suppress another, trace that decision through one affected caller. Use the [backend performance check](backend-db-cleanup.md#improve-performance-with-evidence) for admission and retry effects. Keep the check local to the dependency. Unrelated edits need no cross-workflow investigation or full SSOT review.
 

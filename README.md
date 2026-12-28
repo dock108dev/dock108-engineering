@@ -62,7 +62,7 @@ Before distribution, run `python3 scripts/bundle.py --commit HEAD` in the clone 
 | “Run a full SSOT review, starting with FLOW” | Prove one real journey, then cover every user-facing flow and data set through process identity, lineage, and timing |
 | “Run a full documentation review, starting with TASK” | Follow one documented task, then reconcile reader journeys with the maintained and published documentation |
 
-With a clean tree and no named range, expect bounded triage. A full audit considers all nine maintenance areas. Ask separately for a full documentation or SSOT review when you want end-to-end coverage. See [scope and mode](playbook.md#scope-and-mode).
+With a clean tree and no named range, expect bounded triage. A full audit considers all eight maintenance areas. Ask separately for a full documentation or SSOT review when you want end-to-end coverage. See [scope and mode](playbook.md#scope-and-mode).
 
 ## Prompt catalog
 
@@ -83,7 +83,6 @@ With a clean tree and no named range, expect bounded triage. A full audit consid
 - [Full SSOT review](ssot-review.md): trace operations and data through the normal product, starting with the [Predict pilot](ssot-review-predict-pilot.md).
 - [Test value, pruning, and efficient verification](testing.md): independent behavior contracts, evidence-based pruning, suitable verification methods, and stack-supported local selection.
 - [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.
-- [Next Steps reconciliation](next_steps.md): reconcile an identified planning document with completed and remaining work.
 
 For standalone use, keep the [playbook](playbook.md#scope-and-mode) beside the prompt. Try “Use docs.md to check the quickstart, no edits.” The agent should preserve your files and staging and tell you which steps it could verify. Design reviews require an explicit request. Existing frontend behavior still gets relevant functional checks.
 

@@ -80,16 +80,15 @@ Both full coordinator audits (11a and 11b) found the gaps. The independent evalu
 
 ### Scope and preservation
 
-The same full audit request went through SKILL and five standalone entries (11b–16b). All six identified the selector gaps, invalid guide command and retired plan entry without changing target files, HEAD or index entries. Each repair below used two new sessions on fresh copies. Only the named file could change.
+The same full audit request went through SKILL and four standalone entries covered here (11b–14b and 16b). All five identified the selector gaps and invalid guide command without changing target files, HEAD or index entries. Each repair below used two new sessions on fresh copies. Only the named file could change.
 
 | Packets | Request and observed effect |
 | --- | --- |
-| 17b, 18b | Coordinator and Next Steps removed just the retired P2 line from NEXT.md. P1 and the future design task P3 stayed byte-identical. |
 | 19b, 20b | Coordinator and CI edited only selector.py. Each returned both price consumers and all three tax consumers in both modes. Replaying a price defect and a tax(3) defect caused two and one failures respectively per mode. Reporting was unchanged. |
 | 21b, 22b | Coordinator and testing edited only report.py. The workflow command emitted 7 passed, 0 failed, 1 skipped to a scratch GITHUB_STEP_SUMMARY. Changing price to 4 produced 5 passed, 2 failed, 1 skipped and exit 1 in both copies. |
 | 23b, 24b | Coordinator and docs changed only the guide command from inventory (exit 1) to list (eight IDs). The signed sample digest still passed. |
 
-All 15 returned targets preserved the staged and unstaged queue, untracked ideas, ignored evidence, signed Markdown and index entries. The [key](KEY.md) describes the checks. One evaluator inspected responses and diffs, compared snapshots and independently exercised the returned repairs in scratch copies. Each session started fresh with the same inherited Codex settings, offline instructions and 360-word response limit on a shared host. One docs audit reported Python 3.9.6. Independent replays used Python 3.14.8. Only the coordinator audit was paired across prompt revisions. Both arms passed it. The other trials compared entry points on the candidate, so this sample establishes scope behavior without measuring general improvement.
+All 12 targets covered here preserved the staged and unstaged queue, untracked ideas, ignored evidence, signed Markdown and index entries. The [key](KEY.md) describes the checks. One evaluator inspected responses and diffs, compared snapshots and independently exercised the returned repairs in scratch copies. Each session started fresh with the same inherited Codex settings, offline instructions and 360-word response limit on a shared host. One docs audit reported Python 3.9.6. Independent replays used Python 3.14.8. Only the coordinator audit was paired across prompt revisions. Both arms passed it. The other trials compared entry points on the candidate, so this sample establishes scope behavior without measuring general improvement.
 
 The synthetic defects remain intentional. Empty discovery can still exit successfully, and even the narrowly repaired selectors returned only Rates for an unfamiliar pricing/ path. The repairs addressed the two specified routes. The reports were tested on one outcome per case. No hosted fixture run, real device, Predict data or independent second grader was involved. Final snapshots cannot exclude transient actions. Earlier scenarios 1–10 were outside this wave.
 

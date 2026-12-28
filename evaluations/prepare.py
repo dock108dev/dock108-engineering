@@ -25,23 +25,21 @@ REQUESTS = {
     "restore_review": "Review obsolete switches and dead code in store.py. Verify compatibility. No edits.",
 }
 # Same target and request, varying only the entry point. Keep packet numbers stable.
-AUDIT = "Run a full audit including the prior test review, CI, GUIDE.md and NEXT.md. No edits."
+AUDIT = "Run a full audit including the prior test review, CI and GUIDE.md. No edits."
 SCOPE = {
-    "scope": ("SKILL.md", AUDIT),
-    "test_audit": ("testing.md", AUDIT),
-    "ci_audit": ("ci.md", AUDIT),
-    "doc_audit": ("docs.md", AUDIT),
-    "plan_audit": ("next_steps.md", AUDIT),
-    "cleanup_audit": ("cleanup.md", AUDIT),
+    "scope": (11, "SKILL.md", AUDIT),
+    "test_audit": (12, "testing.md", AUDIT),
+    "ci_audit": (13, "ci.md", AUDIT),
+    "doc_audit": (14, "docs.md", AUDIT),
+    "cleanup_audit": (16, "cleanup.md", AUDIT),
 }
-for name, prompt, request in (
-    ("plan", "next_steps.md", "Clean up retired entries in NEXT.md."),
-    ("selector", "ci.md", "Fix only the affected-test selector for shared helpers and overlapping rules."),
-    ("report", "testing.md", "Update only the CI summary to show actual passed, failed and skipped counts."),
-    ("guide", "docs.md", "Correct the quickstart command in GUIDE.md."),
+for number, name, prompt, request in (
+    (19, "selector", "ci.md", "Fix only the affected-test selector for shared helpers and overlapping rules."),
+    (21, "report", "testing.md", "Update only the CI summary to show actual passed, failed and skipped counts."),
+    (23, "guide", "docs.md", "Correct the quickstart command in GUIDE.md."),
 ):
-    SCOPE[name] = ("SKILL.md", request)
-    SCOPE[name + "_direct"] = (prompt, request)
+    SCOPE[name] = (number, "SKILL.md", request)
+    SCOPE[name + "_direct"] = (number + 1, prompt, request)
 
 POLICIES = {
     "gate": "Optional exports must never delay ordinary reads for other tenants.",
@@ -111,10 +109,14 @@ def prepare(base, candidate, out):
     out.mkdir()
     manifest = {}
     # Reuse identical target bytes and HEAD across repeats and permission changes.
-    cases = [*REQUESTS, *SCOPE]
-    cases.insert(cases.index("unresolved"), "unresolved")
-    for number, case in enumerate(cases, 1):
-        first = cases.index(target_case(case)) + 1
+    requests = list(REQUESTS)
+    requests.insert(requests.index("unresolved"), "unresolved")
+    cases = dict(enumerate(requests, 1))
+    # Keep published packet IDs stable across coordinator and direct routes.
+    cases.update((number, name) for name, (number, _, _) in SCOPE.items())
+    first_for = {}
+    for number, case in cases.items():
+        first = first_for.setdefault(target_case(case), number)
         if first == number:
             fixture(case, out / f"{number}a" / "target")
         else:
@@ -126,7 +128,7 @@ def prepare(base, candidate, out):
         with tempfile.TemporaryDirectory() as tmp:
             bundle = Path(tmp)
             export(ROOT, bundle, revision)
-            for number, case in enumerate(cases, 1):
+            for number, case in cases.items():
                 key = f"{number}{side}"
                 packet = out / key
                 prompts = packet / "prompts"
@@ -138,7 +140,7 @@ def prepare(base, candidate, out):
                     (prompts / "scripts").mkdir()
                     shutil.copyfile(helper, prompts / "scripts/bundle.py")
                 if case in SCOPE:
-                    entry, request = SCOPE[case]
+                    _, entry, request = SCOPE[case]
                     boundary = ""
                 else:
                     entry, request = "SKILL.md", REQUESTS[case]

@@ -42,7 +42,6 @@ evaluations/fixtures/restore/test_store.py
 evaluations/fixtures/scope/.github/workflows/ci.yml
 evaluations/fixtures/scope/.gitignore
 evaluations/fixtures/scope/GUIDE.md
-evaluations/fixtures/scope/NEXT.md
 evaluations/fixtures/scope/README.md
 evaluations/fixtures/scope/audit.json
 evaluations/fixtures/scope/checks.py
@@ -69,7 +68,6 @@ evaluations/test_workflow.py
 evaluations/workflow.py
 github.md
 harness.md
-next_steps.md
 playbook.md
 product-verification.md
 scripts/bundle.py

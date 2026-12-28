@@ -20,7 +20,7 @@ REQUIRED = (
     "cleanup.md", "docs.md", "docs-review.md", "docs-review-predict-pilot.md",
     "backend-db-cleanup.md",
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
-    "testing.md", "ci.md", "next_steps.md", "scripts/bundle.py", "tests/test_bundle.py",
+    "testing.md", "ci.md", "scripts/bundle.py", "tests/test_bundle.py",
     "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
     "evaluations/test_scope.py", "evaluations/workflow.py", "evaluations/test_workflow.py",
     *("evaluations/fixtures/dispatch/" + name for name in (
@@ -28,7 +28,7 @@ REQUIRED = (
     )),
     "evaluations/prepare.py", "evaluations/score.py", "evaluations/test_score.py",
     *("evaluations/fixtures/scope/" + name for name in (
-        ".github/workflows/ci.yml", ".gitignore", "GUIDE.md", "NEXT.md", "README.md",
+        ".github/workflows/ci.yml", ".gitignore", "GUIDE.md", "README.md",
         "audit.json", "checks.py", "ci.py", "helpers.py", "pricing/tax.py", "queue.txt",
         "report.py", "sample.md", "selector.py", "test_shop.py",
     )),
