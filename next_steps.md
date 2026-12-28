@@ -20,7 +20,7 @@ Preserve relevant decisions, usage instructions, and limitations. Once that info
 
 Use the same evidence rule for apparently stale or duplicate entries.
 
-If implementation is finished but required verification remains, document the completed implementation in the repo and keep only the outstanding verification work in Next Steps.
+If implementation is finished but required verification remains, document the completed implementation in the repo and keep only the outstanding verification work in Next Steps. [Match prior evidence to the integrated candidate](playbook.md#coordinate-and-resume). For [future observations](product-verification.md#when-the-event-is-unavailable) identify the trigger, expected result, owner and affected milestone. Keep optional confirmation separate from required work.
 
 **2. Rebuild the remaining plan only when requested**
 

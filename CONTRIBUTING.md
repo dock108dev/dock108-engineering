@@ -32,6 +32,8 @@ python3 scripts/bundle.py --commit HEAD
 
 The first bundle command reads only indexed blobs, including staged additions. The second accepts any commit and ignores later edits. Each materializes regular files in an empty temporary directory and runs that snapshot's validator and unit tests with isolated Python imports. Neither updates your index. Resolve conflicts and replace symlinks with portable files before packaging. Only check trusted revisions because the exported code executes locally. Verify the reported fingerprint against the [installed bundle](README.md#verify-the-installed-or-proposed-bundle). Historical commits run their own checks and can legitimately predate new routes.
 
+See the [example issue, updates and PR](github.md#example-thread) for a concise way to present evidence and remaining risks. Keep the repository templates.
+
 ## Review
 
 The maintainer reviews scope, correctness, portability, and verification. Contributors must use pull requests and pass the required `validate` check. Only the owner account `dock108dev` has a named exception allowing direct pushes to `main` without waiting for validation. Validation still runs on pushes and pull requests. Review validation results and resolve review conversations before merging a pull request. Pull requests are squash-merged. Independent approval is not required while the project has one maintainer.

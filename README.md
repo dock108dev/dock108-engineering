@@ -67,7 +67,10 @@ With a clean tree and no named range, expect bounded triage. A full audit consid
 ## Prompt catalog
 
 - [Engineering review](engineering-review.md) for substantial plans, implementation choices and lead prompts. Try “Challenge this migration plan and draft the assignment. No edits.”
-- [Product verification](product-verification.md) for an observable outcome. Try “Verify that I can open the first search result and use its details.”
+- [Assignment continuity](playbook.md#coordinate-and-resume) for shared work. Try “Resume from the current issue and verify the combined fix.”
+- [Performance investigation](engineering-review.md#trace-a-performance-problem) for recurring delays. Try “Our writes are fast but readers time out. Find where the time goes.”
+- [Product verification](product-verification.md) for an observable outcome. If a live event is missing, [check what can be verified now](product-verification.md#when-the-event-is-unavailable). Try “Verify that I can open the first search result and use its details.”
+- [GitHub issues and PRs](github.md) for authorized project updates or draft text. Try “Draft a comment explaining what changed after the replay. Do not post.”
 - [Weekly maintenance](weekly.md) for explicitly requested dependency work across selected repositories. Configure authority privately. No background maintenance runs.
 
 - [Repository cleanup](cleanup.md): structure, readability, file-size review, ignores, and tracked artifacts.

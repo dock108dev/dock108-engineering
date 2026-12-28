@@ -11,7 +11,7 @@ REQUIRED = (
     "README.md", "SKILL.md", "LICENSE", "CONTRIBUTING.md",
     ".github/ISSUE_TEMPLATE/prompt-feedback.md", ".github/SECURITY.md",
     "harness.md", "playbook.md", "engineering-review.md", "product-verification.md",
-    "weekly.md", "scripts/weekly.py", "scripts/release.py", "distribution.txt",
+    "github.md", "weekly.md", "scripts/weekly.py", "scripts/release.py", "distribution.txt",
     "tests/test_weekly.py", "tests/test_release.py", "evaluations/engineering.py",
     "docs/dock108-engineering/README.md", "docs/dock108-engineering/acceptance.md",
     "docs/install.md", "scripts/validate.py", "tests/test_validate.py",

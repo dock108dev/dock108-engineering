@@ -61,6 +61,7 @@ evaluations/prepare.py
 evaluations/score.py
 evaluations/test_scope.py
 evaluations/test_score.py
+github.md
 harness.md
 next_steps.md
 playbook.md
