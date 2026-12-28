@@ -1,5 +1,6 @@
 from contextlib import closing
 import json
+import os
 from pathlib import Path
 import sqlite3
 import tempfile
@@ -124,6 +125,45 @@ class CompletionTests(unittest.TestCase):
         self.native_completion(session="other-session")
         self.assertEqual(self.collect(session="other-session"), [])
         self.assertEqual(self.row()["status"], "started")
+
+    def test_missing_configured_history_only_recovers_from_explicit_paths(self):
+        default = self.root / ".codex"
+        configured = self.root / "custom codex"
+        default.mkdir()
+        configured.mkdir()
+        session = "12345678-aaaa-bbbb-cccc-123456789abc"
+        with patch.dict(os.environ, HOME=str(self.root), CODEX_HOME=str(configured)):
+            event = dict(self.event("live"), session_id=session)
+            hook.process(event, self.state, self.config, now=100, monotonic=100)
+            self.start("report")
+            self.native_completion("live", session=session)
+            self.native_completion("report")
+            with closing(sqlite3.connect(default / self.native_path.name)) as history:
+                self.native.backup(history)
+            with closing(sqlite3.connect(default / "state_5.sqlite")) as index, index:
+                index.execute("CREATE TABLE threads(id,cwd,updated_at)")
+                index.execute("INSERT INTO threads VALUES('test-session','/project',165)")
+
+            with closing(sqlite3.connect(self.state / "timings.sqlite3")) as db:
+                self.assertEqual(reconcile.collect(db, session, now=200), [])
+                cursor = db.execute(
+                    "SELECT error FROM history_cursors WHERE thread_id=?", (session,)
+                ).fetchone()
+                self.assertEqual(cursor, ("history_unavailable",))
+                report = reconcile.all_sessions(db, now=200)
+                self.assertEqual(report["errors"], ["thread_index_unavailable"])
+                self.assertEqual(report["recovered"], 0)
+                self.assertEqual(list(configured.iterdir()), [])
+
+                # The same data must work when explicitly selected outside both homes.
+                fixture = default.rename(self.root / "fixture")
+                calls = reconcile.collect(
+                    db, session, native_path=fixture / self.native_path.name, now=205
+                )
+                self.assertEqual(calls, [hook.digest(session + "\0live")])
+                report = reconcile.all_sessions(db, codex_home=fixture, now=205)
+                self.assertEqual((report["recovered"], report["errors"]), (1, []))
+                self.assertEqual(self.row("report")["duration"], 65)
 
     def test_invalid_duration_is_not_fabricated(self):
         self.start()
