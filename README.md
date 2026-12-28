@@ -44,6 +44,10 @@ From the installed directory run `python3 scripts/bundle.py --identity`. This fo
 
 Before distribution, run `python3 scripts/bundle.py --commit HEAD` in the clone and match the printed fingerprint to the installation. For a staged proposal use `python3 scripts/bundle.py --staged`. Both run the [exported checks](CONTRIBUTING.md) in a temporary directory. An unstaged guide beside the installation cannot fill a hole in the proposed export.
 
+## Optional runtime hooks
+
+[Build and verify the local Codex hooks](docs/hooks.md) for measured test repetitions, long monitoring windows and Hook Review. Installation is separate from the skill updater.
+
 ## Choose the scope
 
 | Say | Result |
