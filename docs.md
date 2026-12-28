@@ -4,6 +4,8 @@ Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even
 
 For a requested review across reader journeys and maintained or published docs, start with the [full documentation review playbook](docs-review.md).
 
+For issue, comment or PR writing, use the [GitHub examples and permission rules](github.md).
+
 ## Check document consumers
 
 Before editing, deleting, moving or untracking a document, check its readers and retention requirements. Search fixture loaders, digest checks, manifests, generation scripts, links and runbooks. Markdown can be a byte-exact test input. Preserve such files and their expected digests unless changing that contract is explicitly in scope. Verify the consuming check after related edits.

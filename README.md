@@ -62,12 +62,15 @@ Before distribution, run `python3 scripts/bundle.py --commit HEAD` in the clone 
 | “Run a full SSOT review, starting with FLOW” | Prove one real journey, then cover every user-facing flow and data set through process identity, lineage, and timing |
 | “Run a full documentation review, starting with TASK” | Follow one documented task, then reconcile reader journeys with the maintained and published documentation |
 
-With a clean tree and no named range, expect bounded triage. A full audit considers all nine maintenance areas. Ask separately for a full documentation or SSOT review when you want end-to-end coverage. See [scope and mode](playbook.md#scope-and-mode).
+With a clean tree and no named range, expect bounded triage. A full audit considers all eight maintenance areas. Ask separately for a full documentation or SSOT review when you want end-to-end coverage. See [scope and mode](playbook.md#scope-and-mode).
 
 ## Prompt catalog
 
 - [Engineering review](engineering-review.md) for substantial plans, implementation choices and lead prompts. Try “Challenge this migration plan and draft the assignment. No edits.”
-- [Product verification](product-verification.md) for an observable outcome. Try “Verify that I can open the first search result and use its details.”
+- [Assignment continuity](playbook.md#coordinate-and-resume) for shared work. Try “Resume from the current issue and verify the combined fix.”
+- [Performance investigation](engineering-review.md#trace-a-performance-problem) for recurring delays. Try “Our writes are fast but readers time out. Find where the time goes.”
+- [Product verification](product-verification.md) for an observable outcome. If a live event is missing, [check what can be verified now](product-verification.md#when-the-event-is-unavailable). Try “Verify that I can open the first search result and use its details.”
+- [GitHub issues and PRs](github.md) for authorized project updates or draft text. Try “Draft a comment explaining what changed after the replay. Do not post.”
 - [Weekly maintenance](weekly.md) for explicitly requested dependency work across selected repositories. Configure authority privately. No background maintenance runs.
 
 - [Repository cleanup](cleanup.md): structure, readability, file-size review, ignores, and tracked artifacts.
@@ -80,7 +83,6 @@ With a clean tree and no named range, expect bounded triage. A full audit consid
 - [Full SSOT review](ssot-review.md): trace operations and data through the normal product, starting with the [Predict pilot](ssot-review-predict-pilot.md).
 - [Test value, pruning, and efficient verification](testing.md): independent behavior contracts, evidence-based pruning, suitable verification methods, and stack-supported local selection.
 - [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.
-- [Next Steps reconciliation](next_steps.md): reconcile an identified planning document with completed and remaining work.
 
 For standalone use, keep the [playbook](playbook.md#scope-and-mode) beside the prompt. Try “Use docs.md to check the quickstart, no edits.” The agent should preserve your files and staging and tell you which steps it could verify. Design reviews require an explicit request. Existing frontend behavior still gets relevant functional checks.
 

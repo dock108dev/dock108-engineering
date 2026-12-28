@@ -1,6 +1,6 @@
 ---
 name: cleanup-harness
-description: Dock108 Engineering. Use for engineering reviews, substantial plans and lead engineering prompts, verifying product behavior, scoped or broad repository cleanup, relevant cleanup prompts, and full audits. Run weekly dependency maintenance only on explicit request.
+description: Dock108 Engineering. Use for engineering reviews, substantial plans and lead engineering prompts, product verification and readiness, recurring slowdowns, GitHub issues and PRs, resuming substantial work, scoped or broad repository cleanup, relevant cleanup prompts, and full audits. Run weekly dependency maintenance only on explicit request.
 ---
 
 # Dock108 Engineering

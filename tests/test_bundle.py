@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from scripts.bundle import ROOT, git, identity
-from scripts.validate import LINK, REQUIRED, markdown_prose
+from scripts.validate import LINK, REQUIRED, guide_sections, markdown_prose
 
 
 class DistributionTests(unittest.TestCase):
@@ -27,7 +27,7 @@ class DistributionTests(unittest.TestCase):
     def test_standalone_prompts_link_to_shared_scope(self):
         catalog = (ROOT / "README.md").read_text().split("## Prompt catalog")[1].split("## Boundaries")[0]
         prompts = [name for name in LINK.findall(catalog) if name.endswith(".md") and "pilot" not in name]
-        self.assertIn("next_steps.md", prompts)
+        self.assertIn("github.md", prompts)
         for name in prompts:
             with self.subTest(prompt=name):
                 self.assertIn("playbook.md#scope-and-mode", LINK.findall(
@@ -45,6 +45,23 @@ class DistributionTests(unittest.TestCase):
                 with self.subTest(source=source, target=target):
                     self.assertIn(target, LINK.findall(markdown_prose((ROOT / source).read_text())))
                     self.assertTrue((ROOT / target).is_file())
+
+    def test_workflow_routes_reach_exported_guidance(self):
+        for destination, sources in (
+            ("github.md", ("harness", "playbook", "docs", "ci")),
+            ("playbook.md#coordinate-and-resume", ("harness", "engineering-review")),
+            ("product-verification.md#when-the-event-is-unavailable",
+             ("harness", "playbook", "engineering-review", "testing")),
+            ("engineering-review.md#trace-a-performance-problem",
+             ("harness", "product-verification", "backend-db-cleanup", "ci")),
+        ):
+            name, _, fragment = destination.partition("#")
+            for source in sources:
+                with self.subTest(source=source, destination=destination):
+                    links = LINK.findall(markdown_prose((ROOT / (source + ".md")).read_text()))
+                    self.assertIn(destination, links)
+            if fragment:
+                self.assertIn(fragment, guide_sections(ROOT / name))
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

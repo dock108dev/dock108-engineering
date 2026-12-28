@@ -28,6 +28,10 @@ evaluations/RESULTS.md
 evaluations/engineering.py
 evaluations/fixtures/audit/README.md
 evaluations/fixtures/audit/receipt.py
+evaluations/fixtures/dispatch/README.md
+evaluations/fixtures/dispatch/TRACKER.md
+evaluations/fixtures/dispatch/dispatch.py
+evaluations/fixtures/dispatch/retained.json
 evaluations/fixtures/gate/README.md
 evaluations/fixtures/gate/publish.py
 evaluations/fixtures/gate/test_publish.py
@@ -38,7 +42,6 @@ evaluations/fixtures/restore/test_store.py
 evaluations/fixtures/scope/.github/workflows/ci.yml
 evaluations/fixtures/scope/.gitignore
 evaluations/fixtures/scope/GUIDE.md
-evaluations/fixtures/scope/NEXT.md
 evaluations/fixtures/scope/README.md
 evaluations/fixtures/scope/audit.json
 evaluations/fixtures/scope/checks.py
@@ -61,8 +64,10 @@ evaluations/prepare.py
 evaluations/score.py
 evaluations/test_scope.py
 evaluations/test_score.py
+evaluations/test_workflow.py
+evaluations/workflow.py
+github.md
 harness.md
-next_steps.md
 playbook.md
 product-verification.md
 scripts/bundle.py

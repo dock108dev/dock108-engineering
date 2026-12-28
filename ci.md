@@ -22,7 +22,7 @@ Follow the [shared authority boundaries](playbook.md#make-authorized-repairs). A
 
 Use existing reports and a bounded sample: normally up to 30 recent runs from the last 30 days, with sample size/window stated. Include failed, cancelled, timed-out, and rerun work; separate PR, primary-branch, scheduled, and release workloads. Report incomplete observations explicitly. Do not crawl unlimited history or wait weeks for a baseline before fixing a demonstrated defect.
 
-Inspect job and matrix entries, not just workflow duration. For expensive or repeated paths, capture available evidence for:
+For recurring stalls, [trace the delay](engineering-review.md#trace-a-performance-problem) through usable feedback. Inspect job and matrix entries, not just workflow duration. For expensive or repeated paths, capture available evidence for:
 
 - Invocations per event/revision, duplicate triggers, superseded attempts, retries, and review-bot starts.
 - Queue time, elapsed critical path, runner class/platform, summed runner execution minutes, and useful work completed. Parallel job minutes are not wall-clock duration or necessarily billable minutes.
@@ -129,7 +129,7 @@ Then include:
 
 Retain useful machine-readable results and failure traces/screenshots with unique run/matrix names and reasonable retention. Omit secrets, owner data, unnecessary source archives and bulky routine recordings. Escape untrusted text and never execute artifacts to render them. Keep independent workflows independent; a cross-workflow rollup must identify each run/candidate and cannot borrow stale scheduled success for a PR.
 
-Use native/offline tooling first. Investigate an external service only for an identified unmet need. Before recommending activation, verify current official eligibility, public/private limits, retention, permissions, data sent, account/token requirements, pricing/quota behavior and a native fallback. Prepare configuration disabled where activation is still unauthorized. No PR comments or external notifications without explicit authorization. Report integration status as active and verified, configured but unverified, prepared pending activation, or recommendation only.
+Use native/offline tooling first. Investigate an external service only for an identified unmet need. Before recommending activation, verify current official eligibility, public/private limits, retention, permissions, data sent, account/token requirements, pricing/quota behavior and a native fallback. Prepare configuration disabled where activation is still unauthorized. For authorized PR updates [explain material failures and fixes](github.md). No PR comments or external notifications without explicit authorization. Report integration status as active and verified, configured but unverified, prepared pending activation, or recommendation only.
 
 ## 8. Validate the decision paths and finish
 

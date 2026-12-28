@@ -12,6 +12,16 @@ Follow the [shared scope and preservation rules](playbook.md#scope-and-mode). Ch
 
 - **Availability.** For variable data, state the population, time and filters. Count usable inputs over that population and qualifying results over usable inputs. Inspect a missing or unusable example and a valid exclusion. Distinguish an empty result from missing evidence. Identify unknown denominators and sampling limits.
 - **Recovery.** Exercise a relevant failure, interruption or cancellation in safe state. Check visible status and actual effects, including partial writes. Verify retry or restart reaches the intended result without duplicate effects. Respect product Stop and held states.
-- **Time.** When latency matters, measure from the user's trigger to the visible, usable result. Include waiting before work starts. Distinguish this from internal processing time. If the event never occurred, report what was observed and leave its latency unknown.
+- **Time.** When latency matters, [trace recurring delays](engineering-review.md#trace-a-performance-problem) and measure from the user's trigger to the visible, usable result. Include waiting before work starts. Distinguish this from internal processing time. If the event never occurred, report what was observed and leave its latency unknown.
+
+## When the event is unavailable
+
+Name the claim and checkpoint first. Check existing evidence and actively use the strongest proportionate, authorized substitute. Replay representative retained inputs through the real components in disposable state. Control the clock, inject a failure or vary load where it matters. Reproduce the original fault, check the boundary and recovery, then exercise the integrated result through the next action. If an available input still fails, continue diagnosis and authorized repair. Check any available live subset separately within scope.
+
+For example, two real events can show today's delivery path. Replay a retained burst of 27 through intake, storage and delivery, open the results and verify the backlog drains without loss or duplicates. If that satisfies the review contract, hand over the technical result now. Natural delivery of 27 together remains unobserved. Record the trigger, expected result and where to follow up when useful. Avoid idle polling.
+
+Keep a required observation open when the user requests it, a contract requires it, or production behavior, safety or financial integrity cannot be established otherwise. Explain the source, affected milestone and consequence. Honor authorized intervals and Stop. Finish independent work without starting unrequested monitoring.
+
+## Close the check
 
 Identify the earliest mismatch and its effect. For authorized repairs, fix the responsible layer and repeat the affected task on the final candidate. Follow [verification and stopping](playbook.md#verification-and-stopping). Report what someone can actually do, the evidence and remaining limits. Keep synthetic results, local app use, installed behavior, hosted checks, live operation and owner acceptance distinct.

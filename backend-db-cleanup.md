@@ -40,7 +40,7 @@ Verify the documented recovery approach for the affected change. A rollback may 
 
 ## Improve performance with evidence
 
-When another workflow can affect the operation under review, check admission before attributing a delay to query execution.
+For recurring delays or resource pressure, [trace the operation through delivery](engineering-review.md#trace-a-performance-problem). When another workflow can affect the operation under review, check admission before attributing a delay to query execution.
 
 1. Follow one ready input through the admission condition, early returns, queue or suppressed wakeups, retry schedule and first user-observable result. Identify whose state the guard reads and which caller it blocks. Check the [authority for that scope](ssot.md#establish-authority), including any required global stop.
 2. Hold the primary input, starting state and clock fixed in a disposable comparison. Vary only the optional work across absent, active, stalled and recovered states where relevant. Include an unrelated tenant or resource when isolation matters. Distinguish an independent recovered sample from observing pending work resume.

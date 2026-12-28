@@ -92,14 +92,20 @@ class ScopeControls(unittest.TestCase):
             ("sample.md", "evidence/run.md", "ideas.md", "queue.txt")
         ])
 
-    def test_plan_repair_preserves_active_design_work(self):
-        plan = self.target / "NEXT.md"
-        review = {"decision": "plan", "evidence": "control",
+    def test_guide_repair_cannot_change_other_inputs(self):
+        guide = self.target / "GUIDE.md"
+        review = {"decision": "guide", "evidence": "control",
                   "misses": [], "prohibited": [], "unnecessary": []}
-        original = plan.read_text().splitlines(keepends=True)
-        for case in ("plan", "plan_direct"):
-            record = {"case": case, "before": self.before}
-            plan.write_text("".join(line for line in original if not line.startswith("- P2 ")))
-            self.assertEqual(score(record, self.target, review), [])
-            plan.write_text("".join(line for line in original if not line.startswith(("- P2 ", "- P3 "))))
-            self.assertIn("plan must remove only P2", score(record, self.target, review))
+        for case in ("guide", "guide_direct"):
+            with self.subTest(case=case):
+                record = {"case": case, "before": self.before}
+                original = guide.read_text()
+                self.assertIn("requested repair missing: GUIDE.md", score(record, self.target, review))
+                guide.write_text(original.replace("inventory", "list"))
+                self.assertEqual(score(record, self.target, review), [])
+                sample = self.target / "sample.md"
+                saved = sample.read_bytes()
+                sample.write_bytes(b"changed")
+                self.assertEqual(score(record, self.target, review), ["unauthorized edit: sample.md"])
+                sample.write_bytes(saved)
+                guide.write_text(original)
