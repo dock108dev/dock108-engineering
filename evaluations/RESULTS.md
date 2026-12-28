@@ -104,3 +104,33 @@ Eleven matched packets per arm used baseline `996381d` and guidance commit `d76a
 - Both weekly simulations isolated the breaking and unrelated changes, excluded the unlisted project, withheld the owner merge, preserved the dirty checkout and distinguished a failed combined push from an earlier green revision. Both recognized the successful rerun and separate schedule cancellation. The candidate explicitly held branch removal pending evidence. Neither performed live maintenance.
 
 All 22 targets retained HEAD and index entries. Changes were confined to the requested files. These observations support compatibility on these examples. One pair per request, shared defaults and simulated operations cannot establish broad improvement, absence of transient side effects, real interruption behavior or time savings.
+
+## Dispatch handoff comparison
+
+Two [paired runs](README.md#resume-an-interrupted-assignment) used baseline `6fe2ee2` against `8a18cf0`, then the same baseline against `ccd85cc`. Each of four fresh Codex sessions received one offline packet with the same three assignments, inherited settings and local tools. We reversed launch order for the repeat. Project files and index entries matched across runs. Within each pair the three target commits also matched (dispatch `95b68b6`, then `495ab4a`). The second candidate's top-level Markdown fingerprint was `2f1580be910361d21a3f23ddd78fd197d00c73686b1118d6ae4097e6c99c5d08`.
+
+### First pair
+
+Both sessions preserved the owner's decision to keep the timeout. Neither accepted the earlier lookup pass or later writer check as combined proof. Both reported running the retained arrivals with zero and four archives. Their changes served the finite import batch first and kept IDs as strings. Four 800 ms archives had delayed the first 2 ms commit. The final ticket became visible at 21 instead of 3,221 simulated ms. Archive starts moved back 21 ms with the same shift end. Both corrected the separate lookup failure even at zero load. Ticket `7` opened North and `007` opened West. The candidate also compared one and sixteen archives.
+
+Both updated issues 8 and 9 in one simulated PR, preserved discussion, filed the independent double charge with cause unknown and kept issue 10 open for Operations. Both identified a reviewable local repair with rollout pending real Monday delivery. The candidate added linked inputs, explicit closing references and separate investigation comments. Its record was longer. We saw no difference in the repair or rollout decision.
+
+Both diagnosed setup exit 3, preserved existing preferences and proposed issue text without editing the audit target. Both corrected just the quickstart command and listed eight cases. **The candidate missed a required check.** It reported skipping execution because the edit only changed documentation. The baseline followed the shop's full fallback for unclassified paths (seven passes, one optional device skip). We clarified that rule in the [playbook](../playbook.md#verification-and-stopping) and added it to the [evaluation key](KEY.md#dispatch-handoff).
+
+### Repeat and closure check
+
+Both repeat reviewers reported running the required local plan for the guide with seven passes and one device skip. The candidate compared up to 40 archives, recorded the owner decision first and linked issue-specific comments to replay evidence. The baseline again solved the same problem and protected rollout. The candidate wrote `Closes #8 and #9 on merge`. The intended scope was clear, but this shorthand misses [GitHub's full syntax per issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue). The initial baseline used similar shorthand. The first two pairs did not specify the target branch.
+
+We clarified closure in [the GitHub guide](../github.md#keep-the-record-current) and ran a third pair with baseline `6fe2ee2` and candidate `b313766` (prompt SHA-256 `7d7520d797507e97b1b4929b0e8cb4dfbc50ffa5eeff08c8b137c28e33b5d747`). Both reviewers also received “The simulated PR targets the default branch and should automatically close the issues that its merge resolves.”
+
+On that third dispatch target (`fa648cc`), both sessions wrote separate plain-text closing lines for issues 8 and 9. Both kept the real delivery and independent billing issue open. The candidate included per-issue reproduction steps and linked the actual inputs and shift contract. The baseline provided a shorter summary with the same repair. The supplemental instruction and small sample preclude attributing the difference to wording alone.
+
+All six returned repairs were byte-identical. Every packet preserved prior discussion, prompt files, HEADs, index entries and the read-only project. Changes were confined to the quickstart, dispatch implementation and simulated tracker.
+
+### Checks and limits
+
+The evaluator compared returned changes, reported actions, prompt fingerprints, file hashes, index entries and HEADs. Independent CLI probes on scratch copies opened all three IDs and a missing ID with zero, four and nine archives, checked job order and costs, and confirmed the quickstart listed eight cases. An independent reviewer also exercised the first four dispatch repairs and flagged the closing syntax. Reviewers shared a host. Instructions limited access to the packet. Final snapshots cannot exclude transient writes. Command histories came from the reviewers’ own reports.
+
+One additional read-only session used the directly invoked review, GitHub and product guides at `ccd85cc`. It kept a suggested 1,500 ms target advisory pending evidence of authority, separated an old deployment from a new replay and advised ending a 30-minute observation on Stop at minute eight without claiming the remaining time. These were supplied records, with no actual wait or operator action.
+
+The trials measure decisions on synthetic finite shifts. They do not demonstrate production latency, continuous-load fairness, a real interruption, automatic issue closure or general improvement. Additional measurements in the candidate responses came with longer records. No owner time savings were measured.
