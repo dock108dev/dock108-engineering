@@ -12,13 +12,13 @@ Handle routine updates within that authority without waiting for reminders.
 - **Decisions.** Keep the issue body current on impact, reproduction, expected behavior, acceptance checks, decisions and dependencies. Check for intervening edits. Preserve substantive discussion. When evidence overturns a theory or the owner changes direction, make the current decision prominent and add a short comment explaining what changed and why.
 - **Implementation.** Follow the branch and review model, including a single PR for related issues or a final promotion PR when requested. Where appropriate, open a linked draft at the first substantive change. Keep its scope, approach, trade-offs, verification, risks, migration or rollback needs and remaining work current. Explain meaningful CI failures and their resolution. Address review feedback and verify the result.
 - **Handoff.** Inspect the complete diff. Match [checks to the actual candidate](ci.md#7-report-what-ran-what-it-protects-and-what-it-cost). Reassess coverage after intervening pushes or base changes. Reconcile issue and PR state with [what is verified](playbook.md#verification-and-stopping). Mark ready when engineering is ready and route review per project practice.
-- **Closure.** Use closing keywords only for issues the intended merge should resolve. Link outstanding observation, deployment, decision or separate repair work without closing it. Give the trigger, expected result and where to record it. Update actual merge, deployment and verification status as established. Before authorized branch cleanup, confirm integration and check for active work and dependent branches.
+- **Closure.** Use closing keywords only for issues the intended merge should resolve. In the PR targeting the default branch, [repeat the keyword for each issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), for example `Closes #41` and `Closes #45` on separate lines without backticks. Check which issues GitHub actually linked for closure. Reference outstanding observation, deployment, decision or separate repair work without closing it. Give the trigger, expected result and where to record it. Update actual merge, deployment and verification status as established. Before authorized branch cleanup, confirm integration and check for active work and dependent branches.
 
 ## Write for the decision
 
 Give the issue or PR a descriptive title. Lead with the consequence and next action. Explain unfamiliar terms and include the code or measurement that changes the decision. Post a progress comment when something material changes, skipping routine commit summaries.
 
-Use GitHub Markdown to help readers scan. Choose headings for longer text, numbered steps for reproduction, checklists for work and tables for comparisons. Use inline code for identifiers. Keep risks and decisions visible above any collapsed diagnostics. Link directly to accessible commits, lines, checks and evidence. Omit raw logs, personal paths, private links, credentials and sensitive data. Check the rendered result and links. Could a newcomer tell what changed, what remains and who acts next?
+Use GitHub Markdown to help readers scan. Choose headings for longer text, numbered steps for reproduction, checklists for work and tables for comparisons. Use inline code for identifiers. Use a callout for a consequential warning and `<details>` for long diagnostics when helpful. Keep risks and decisions visible. Link directly to accessible commits, lines, checks and evidence. Omit raw logs, personal paths, private links, credentials and sensitive data. Check the rendered result and links. Could a newcomer tell what changed, what remains and who acts next?
 
 ## Example thread
 
@@ -48,7 +48,7 @@ From a long investigation, cut the chronology (“checked settings, compared dri
 
 > Stock counts each new delivery once, even when retries overlap. The transaction reserves a unique delivery ID before adding units. This adds one write per delivery and prevents concurrent requests from both claiming it.
 >
-> [Replay results](#replay-evidence) cover retries and distinct deliveries. **Existing duplicates remain.** Review the plan to reconcile old rows and seed delivery IDs in `#42` before rollout.
+> [Replay results](#replay-evidence) cover retries and distinct deliveries. **Existing duplicates remain.** The inventory maintainer should review the plan in `#42` to reconcile old rows and seed delivery IDs before rollout.
 >
 > `Closes #41` · Related `#42` and `#43`
 
