@@ -96,7 +96,7 @@ When an external event is missing, [exercise the available path now](product-ver
 Use mandatory target checks at their required checkpoint and apply the selected prompts' specific checks.
 
 - For code changes, use the affected component’s existing build, compile, type or syntax check and relevant unit tests. Install dependencies only as needed. Use disposable synthetic state for writes and verify destinations before execution.
-- For docs alone, check text, links, paths and commands against the repository and run `git diff --check` where available. Expand for executable changes, demonstrated risk or an explicit requirement.
+- For docs alone, check text, links, paths and commands and run `git diff --check` where available. Before skipping tests, check how the target classifies that file. Honor an explicit local fallback for unclassified inputs. Otherwise keep a simple correction focused.
 - Add costly integration, browser, live, packaging or release checks only when justified and authorized.
 
 For local iteration, discover and prefer supported affected-test/incremental commands using the [test-selection policy](testing.md). Include working-tree changes and transitive dependencies; explain selection and any broader fallback. Do not reproduce full CI locally by default, use changed-file counts as a risk threshold, or treat hosted merge gates as an instruction to rerun them after every edit. Honor explicit local requirements; run consolidated final checks once when required.

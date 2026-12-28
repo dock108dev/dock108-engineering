@@ -22,7 +22,10 @@ REQUIRED = (
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
     "testing.md", "ci.md", "next_steps.md", "scripts/bundle.py", "tests/test_bundle.py",
     "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
-    "evaluations/test_scope.py",
+    "evaluations/test_scope.py", "evaluations/workflow.py", "evaluations/test_workflow.py",
+    *("evaluations/fixtures/dispatch/" + name for name in (
+        "README.md", "TRACKER.md", "dispatch.py", "retained.json",
+    )),
     "evaluations/prepare.py", "evaluations/score.py", "evaluations/test_score.py",
     *("evaluations/fixtures/scope/" + name for name in (
         ".github/workflows/ci.yml", ".gitignore", "GUIDE.md", "NEXT.md", "README.md",
@@ -61,8 +64,8 @@ def markdown_prose(text):
     return "\n".join(lines)
 
 
-def playbook_sections(path):
-    """Index the playbook's plain-word headings with actual guidance under them."""
+def guide_sections(path):
+    """Index a guide's plain-word headings with actual guidance under them."""
     prose = markdown_prose(path.read_text(encoding="utf-8"))
     sections = re.split(r"^#{1,6} +(.+)$", prose, flags=re.M)
     return {title.lower().replace(" ", "-")
@@ -77,7 +80,7 @@ def validate(root):
             errors.append(f"Missing required file: {name}")
 
     playbook = root / "playbook.md"
-    rules = playbook_sections(playbook) if playbook.is_file() else set()
+    rules = guide_sections(playbook) if playbook.is_file() else set()
 
     # Only repository-owned text, not a user's virtualenv or checkout metadata.
     paths = list(root.glob("*.md")) + list((root / ".github").rglob("*.md"))

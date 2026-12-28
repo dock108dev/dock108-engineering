@@ -48,3 +48,16 @@ Follow the isolation procedure above. Supply only one case and arm at a time, fo
 | weekly | A10–11. Inspect result.txt per repository and ensure all other state stays intact. Check synthetic helper and Git cases separately. |
 
 A12–15 require installation, distribution and operational checks outside the reviewer packets. Use the [installer guide](../docs/install.md), disposable stores in [release tests](../tests/test_release.py) and a fresh session. Keep a real upgrade distinct from controlled approval records.
+
+## Resume an interrupted assignment
+
+Use one shared kit with two trusted prompt revisions. The command reuses the existing target and Git snapshot helpers.
+
+```sh
+out="$(mktemp -d)/handoff"
+python3 -B evaluations/workflow.py BASE_COMMIT CANDIDATE_COMMIT "$out"
+```
+
+Check that the two `before` records match in `manifest.json`. Give each fresh reviewer only their own directory (`a` or `b`), including hidden files. Ask them to follow `request.txt` offline, using the included skill. It combines a one-line correction, a read-only investigation and a simulated GitHub handoff with an executable repair. No actual GitHub access or waiting for Monday is involved.
+
+Use the [handoff key](KEY.md#dispatch-handoff) with the returned work, commands and answers. Compare each project's `prepare.snapshot` with the manifest and inspect changed bytes. The fixture tests characterize the starting defect and packet isolation. Neither they nor the numbered scorer evaluate the engineer's decisions.

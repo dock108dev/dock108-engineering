@@ -3,7 +3,7 @@
 Keep the requested task and [scope](playbook.md#scope-and-mode). Read the relevant route from this same resolved installation. A question can stay brief.
 
 - Review an approach, plan or lead prompt with [engineering review](engineering-review.md). During implementation use it for consequential choices.
-- Check user-facing outcomes and [unavailable live events](product-verification.md#when-the-event-is-unavailable) with [product verification](product-verification.md). For recurring delays or capacity failures [trace the operation](engineering-review.md#trace-a-performance-problem).
+- Use [product verification](product-verification.md) for user tasks, including [unavailable live events](product-verification.md#when-the-event-is-unavailable). For recurring delays or capacity failures [trace the operation](engineering-review.md#trace-a-performance-problem).
 - For substantial work spanning people or sessions, [coordinate and resume](playbook.md#coordinate-and-resume).
 - For issue and PR work, follow [GitHub guidance](github.md) within existing authority.
 - Run [weekly dependency maintenance](weekly.md) only when explicitly invoked. A discussion, prompt draft, full audit or update check never starts it.
