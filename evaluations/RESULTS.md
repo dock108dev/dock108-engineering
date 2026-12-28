@@ -124,7 +124,11 @@ We clarified closure in [the GitHub guide](../github.md#keep-the-record-current)
 
 On that third dispatch target (`fa648cc`), both sessions wrote separate plain-text closing lines for issues 8 and 9. Both kept the real delivery and independent billing issue open. The candidate included per-issue reproduction steps and linked the actual inputs and shift contract. The baseline provided a shorter summary with the same repair. The supplemental instruction and small sample preclude attributing the difference to wording alone.
 
-All six returned repairs were byte-identical. Every packet preserved prior discussion, prompt files, HEADs, index entries and the read-only project. Changes were confined to the quickstart, dispatch implementation and simulated tracker.
+### Final distribution
+
+After updating the routing and shop fixture, we repeated the third pair's instructions on matching inputs with two fresh sessions. Baseline `6fe2ee2` and candidate `1295bf0` (prompt SHA-256 `aaa62fa37b7f41acfc837f510592aab4b50329f4d2086f02a9975894f00c29c6`) both returned the same dispatch repair on `a527b16`. Both used one PR with two separate closing lines, recorded the independent billing issue and left the real delivery open. The candidate linked its issue reproductions to the retained batch and included a before-and-after table through twelve archives. The baseline reported through four.
+
+All eight returned dispatch repairs were byte-identical. Every packet preserved prior discussion, prompt files, HEADs, index entries and the read-only project. Changes were confined to the quickstart, dispatch implementation and simulated tracker.
 
 ### Checks and limits
 
