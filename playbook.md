@@ -39,10 +39,10 @@ For an ordinary cleanup request with a clean working tree and no named scope or 
 
 ## Coordinate and resume
 
-For substantial work spanning people or sessions, use the project's existing record within [scope](#scope-and-mode). Where GitHub is authoritative, keep current decisions in the [issue and PR](github.md) and link supporting evidence there. At a decision, integration, blocker or handoff, update what changed where the next engineer will look. Keep the objective and boundaries, latest owner decision, integrated revision and pending edits, dependencies, evidence and next useful action recoverable. Link to details. Avoid parallel trackers or a diary. In read-only mode return proposed updates in chat.
+For substantial work spanning people or sessions, use the project's existing record within [scope](#scope-and-mode). Where GitHub is authoritative, keep current decisions in the [issue and PR](github.md) and link supporting evidence there. At decisions, integration, blockers or handoffs, keep the objective, scope, latest owner decision, integrated revision, pending edits, dependencies, evidence and next action recoverable. Avoid parallel trackers or a diary. In read-only mode return proposed updates in chat.
 
-- **Lead the integration.** Assign ownership of overlapping files and shared contracts. Agree on dependencies and how to check the combined behavior. Distinguish a specialist's result from what landed. Resolve conflicting advice against the contract and a representative case. Integrate and verify across the boundary. Escalate only decisions that need the owner.
-- **On resumption**, check current instructions and corrections against the record, actual branch, diff and running candidate. Keep the latest decision visible and preserve history without reviving superseded proposals. Match each result to the inputs it covered. Recheck affected behavior after intervening changes, including previously failed attempts. Pick up at the first unresolved action.
+- **Lead the integration.** Assign overlapping files and shared contracts. Follow the [agreed case](engineering-review.md#start-with-a-concrete-case) across the actual handoffs. Resolve conflicting specialist advice against the contract and verify the integrated outcome. Identify the first unsupported step even if every component passed. Escalate only decisions that need the owner.
+- **On resumption**, check current instructions and corrections against the record, actual branch, diff and running candidate. Keep the latest decision visible and preserve history without reviving superseded proposals. Match each result to the inputs it covered. Recheck affected behavior after intervening changes, including previously failed attempts. [Reconcile outstanding requirements](#verification-and-stopping) and pick up at the first unresolved action.
 - **Around a blocker**, name the exact action, affected milestone and missing evidence or authority. Continue independent work. When it clears, reconcile any intervening changes and verify the joined result.
 
 ## Route the prompts
@@ -64,7 +64,7 @@ A full audit can check documentation accuracy and decision ownership without tra
 
 Do not route exclusively by filename: follow affected behavior and shared dependencies. Use concrete reasons for skips, such as no persistent store or no CI workflow. Distinguish not applicable from applicable but blocked/unverified.
 
-For recurring stalls or resource pressure, [trace the operation](engineering-review.md#trace-a-performance-problem). When an in-scope workflow can delay or suppress another, trace that decision through one affected caller. Use the [backend performance check](backend-db-cleanup.md#improve-performance-with-evidence) for admission and retry effects. Keep the check local to the dependency. Unrelated edits need no cross-workflow investigation or full SSOT review.
+For inconsistent results, unexplained exclusions or repeated fixes, [challenge the affected decision](engineering-review.md#test-the-consequential-assumption). For recurring stalls or resource pressure, [trace the operation](engineering-review.md#trace-a-performance-problem). When an in-scope workflow can delay or suppress another, trace that decision through one affected caller. Use the [backend performance check](backend-db-cleanup.md#improve-performance-with-evidence) for admission and retry effects. Keep the check local to the dependency. Unrelated edits need no cross-workflow investigation or full SSOT review.
 
 Choose ordering from dependencies: resolve correctness and shared-contract issues before dependent changes; reconcile docs with the final behavior. Combine duplicate findings and run shared checks once when they cover the same final state.
 
@@ -86,7 +86,7 @@ A guide alone grants no authority for commits, pushes, signing, publication, rel
 
 ## Verification and stopping
 
-Before treating a requirement as a blocker, identify its source, affected behavior and checkpoint. Distinguish explicit instructions, product rules, external contracts, security and data integrity obligations, and enforced repository checks from current implementation, existing tests and advice. Preserve active requirements until an authorized change. Report failed benchmarks. Advisory checks alone cannot block a milestone. Explain whether it affects review, merge, release or another milestone. For disputed rules use the [authority check](ssot.md#establish-authority).
+Before treating a requirement as a blocker, identify its source, affected behavior and checkpoint. Use the [authority check](ssot.md#establish-authority) for disputed rules. Preserve active requirements, including security, data integrity and enforced project checks, until an authorized change. Report failed benchmarks. Advice alone cannot block review, merge or release.
 
 Before committing to a costly run or observation window, identify the evidence needed and the earliest sufficient stopping condition. Check the source and milestone for any new or inherited threshold, including performance budgets. For user-facing changes [verify the task](product-verification.md) at the level claimed.
 
@@ -104,9 +104,13 @@ Reuse trustworthy results for matching relevant inputs across prompts and agents
 
 Distinguish existing failures, regressions introduced here, and failures of unknown origin. Use available baselines or safe isolated comparisons; do not reset the working tree to establish one. Fix regressions from this pass. Inspect the final diff, including newly created files, for unintended changes and incomplete fixes.
 
-Before handoff, compare the original outcome and latest decisions with the integrated candidate, known defects, required checks, user task and any open issues or PR. An intermediate fix is progress. Finish feasible authorized implementation, integration and checks, including independent work around blockers. If a necessary input, permission, environment or product decision is missing, identify the blocked action, effect and what would resolve it. Avoid repeating an unchanged request.
+At a material handoff, on resumption and before proposing or performing closure, match each required outcome to evidence on the current candidate. What would a successor find after the change? Preserve verified results, failures, gaps and blockers. Cite the authorized decision for any changed or waived condition. Keep independent obligations in force.
 
-Report only the distinctions that matter. **Implemented** means the source and integration exist. **Technically verified** means representative checks demonstrate the stated behavior within their limits. **Ready for review** means the agreed review work and required checks are complete with no blocker for that milestone. **Deployed** identifies the candidate actually installed in the named environment. **Live verified** requires observing the behavior in operation. **Owner accepted** requires the owner's explicit acceptance.
+For outstanding required proof, keep the source, affected milestone, responsible role, trigger, success condition and evidence location in the existing record. Keep the work open unless the narrower outcome is complete and an authorized, linked open record preserves the rest. If read-only, give proposed wording and disclose the gap. Respect [Stop](#scope-and-mode).
+
+Finish feasible authorized implementation, integration and checks, including independent work around blockers. If a necessary input, permission, environment or product decision is missing, identify the blocked action, effect and what would resolve it. Avoid repeating an unchanged request.
+
+Report only the distinctions that matter. Distinguish a source-only change from an **integrated** implementation. **Merged** confirms inclusion in the intended branch. **Technically verified** means representative checks demonstrate the stated behavior within their limits. **Ready for review** means the agreed review work and required checks are complete with no blocker for that milestone. **Deployed** identifies the candidate actually installed in the named environment. **Live verified** requires observing the behavior in operation. **Owner accepted** requires the owner's explicit acceptance.
 
 Preserve failed results and state unmet requirements. A verified no-change result is valid. An audit can finish with findings. Describe inspected scope, sampling and gaps. Leave optional polish for review.
 

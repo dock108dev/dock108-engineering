@@ -52,7 +52,7 @@ The reference points differ: [ESLint `max-lines`](https://eslint.org/docs/latest
 
 ## Consistency and standards
 - Align folder names, file names, module names, and helper patterns with the rest of the repo.
-- Consolidate duplicate utilities where the replacement is straightforward and low risk.
+- Consolidate low-risk duplicates. For shared decisions, [check that the callers need the same rule](ssot.md#establish-authority).
 - Verify examples, sample configs, scaffolding, scripts, and environment templates are current and minimal.
 - Keep behavior stable unless cleanup exposes a clear bug.
 

@@ -50,6 +50,12 @@ class DistributionTests(unittest.TestCase):
         for destination, sources in (
             ("github.md", ("harness", "playbook", "docs", "ci")),
             ("playbook.md#coordinate-and-resume", ("harness", "engineering-review")),
+            ("playbook.md#verification-and-stopping",
+             ("github", "product-verification", "ssot-review", "docs-review")),
+            ("ssot.md#establish-authority",
+             ("engineering-review", "ssot-review", "playbook", "backend-db-cleanup")),
+            ("product-verification.md#check-completeness",
+             ("testing", "ssot-review", "backend-db-cleanup")),
             ("product-verification.md#when-the-event-is-unavailable",
              ("harness", "playbook", "engineering-review", "testing")),
             ("engineering-review.md#trace-a-performance-problem",
@@ -61,7 +67,8 @@ class DistributionTests(unittest.TestCase):
                     links = LINK.findall(markdown_prose((ROOT / (source + ".md")).read_text()))
                     self.assertIn(destination, links)
             if fragment:
-                self.assertIn(fragment, guide_sections(ROOT / name))
+                with self.subTest(destination=destination):
+                    self.assertIn(fragment, guide_sections(ROOT / name))
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

@@ -6,19 +6,17 @@ Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even
 
 For a product-wide review of process identity, data lineage, and timing from intake to the screen, start with the [full SSOT review playbook](ssot-review.md).
 
-Consolidate each supported rule for its intended callers. Preserve recovery and compatibility when resolving conflicts.
-
 ## Establish authority
 
 Use current behavior as a compatibility baseline. For each consequential decision, keep three kinds of evidence separate in your notes and handoff.
 
 | Question | Evidence to record |
 | --- | --- |
-| What happens today? | The deciding module and condition, affected callers and workflows, observed outcome and any tests that encode it. Trace a shared rule even when there is only one implementation. |
-| What should happen? | Cite the applicable product requirement, owner decision, supported contract or safety constraint. Identify the versions, modes and workflows it covers. Code and a passing test alone cannot establish that a disputed policy is required. |
+| What happens today? | Trace one producer and exact input or version through the deciding condition to each affected consumer and user consequence. Include tests that encode it. One implementation can govern multiple workflows. |
+| What should happen? | Cite the applicable product requirement, owner decision, supported contract or safety constraint. Check its effective version and scope for each action. The same source may legitimately support different decisions. Code and a passing test alone cannot establish that a disputed policy is required. |
 | What do you recommend? | Explain the consequence for the user. Preserve a required safeguard within its scope. Identify a defect when behavior violates a requirement and target the responsible decision. Distinguish engineering advice from a product commitment. |
 
-When authority is missing or conflicting, mark the policy **unresolved**. State the exact decision needed, affected workflows, consequence and source or owner that can settle it. Leave the disputed behavior intact while continuing independent work. For a dependency between workflows, use the [focused performance check](backend-db-cleanup.md#improve-performance-with-evidence).
+When authority is missing or conflicting, mark the policy **unresolved**. State the exact decision needed, affected workflows, consequence and source or owner that can settle it. Leave the disputed behavior intact while continuing independent work. For recurring symptoms [reconsider the responsibility](engineering-review.md#test-the-consequential-assumption). For a dependency between workflows, use the [focused performance check](backend-db-cleanup.md#improve-performance-with-evidence).
 
 ## Classify removal candidates
 

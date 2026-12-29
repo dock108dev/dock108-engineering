@@ -6,7 +6,7 @@ Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even
 
 ## 1. Establish behavior and independent expectations
 
-Start with requirements, supported workflows, documented contracts, and relevant source records. Identify outcomes in scope: journeys, data integrity, permissions, calculations, compatibility, failure handling, and recovery. State the expected result and its source before accepting implementation output as correct. Then inspect implementation, discovery/configuration, fixtures, assertions, and CI commands. Derive expected examples independently, using hand-checkable calculations or authoritative references; copying the implementation creates a shared blind spot.
+Start with requirements, supported workflows, documented contracts, and relevant source records. Identify outcomes in scope: journeys, data integrity, permissions, calculations, compatibility, failure handling, and recovery. State the expected result and its source before accepting implementation output as correct. For population or delivery claims [check completeness](product-verification.md#check-completeness). Then inspect implementation, discovery/configuration, fixtures, assertions, and CI commands. Derive expected examples independently, using hand-checkable calculations or authoritative references; copying the implementation creates a shared blind spot.
 
 For changed behavior, distinguish an intended contract change from a regression. A failing assertion is evidence to investigate, not permission to replace its expected value with the new output. When requirements conflict or an oracle is uncertain, explain the competing expectations and the evidence needed to resolve them; continue independent work.
 
