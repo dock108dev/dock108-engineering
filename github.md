@@ -8,11 +8,12 @@ Reuse existing authority. Reading GitHub, creating or editing issues, commenting
 
 Handle routine updates within that authority without waiting for reminders.
 
-- **Discovery.** Search open and closed issues and related PRs by symptom and affected workflow. Reuse matching coverage and cross-link related findings. Keep an incidental repair with its parent. Open a focused issue for a distinct consequential defect or dependency that needs independent tracking. Describe the effect even when the cause is uncertain.
-- **Decisions.** Keep the issue body current on impact, reproduction, expected behavior, acceptance checks, decisions and dependencies. Check for intervening edits. Preserve substantive discussion. When evidence overturns a theory or the owner changes direction, make the current decision prominent and add a short comment explaining what changed and why.
+- **Discovery.** Search open and closed issues and related PRs by symptom and affected workflow. Reuse matching coverage and cross-link related findings. Keep an incidental repair with its parent. Open a focused issue for a distinct consequential outcome. With create-only authority, suggest edits to a match in chat. Avoid administrative umbrellas unless expressly requested and justified.
+- **Deliverables.** Follow [kickoff delivery](engineering-review.md#return-the-requested-result) separately. Describe the user impact, desired behavior after implementation and observable checks in each issue. Leave research and solution choice open where appropriate. Finishing design alone leaves implementation open.
+- **Decisions.** Keep the reproduction, decisions and dependencies current alongside the outcome. Check for intervening edits. Preserve substantive discussion. When evidence overturns a theory or the owner changes direction, make the current decision prominent and add a short comment explaining what changed and why.
 - **Implementation.** Follow the branch and review model, including a single PR for related issues or a final promotion PR when requested. Where appropriate, open a linked draft at the first substantive change. Keep its scope, approach, trade-offs, verification, risks, migration or rollback needs and remaining work current. Explain meaningful CI failures and their resolution. Address review feedback and verify the result.
 - **Handoff.** Inspect the complete diff. Match [checks to the actual candidate](ci.md#7-report-what-ran-what-it-protects-and-what-it-cost). Reassess coverage after intervening pushes or base changes. Reconcile issue and PR state with [what is verified](playbook.md#verification-and-stopping). Mark ready when engineering is ready and route review per project practice.
-- **Closure.** Use closing keywords only for issues the intended merge should resolve. In the PR targeting the default branch, [repeat the keyword for each issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), for example `Closes #41` and `Closes #45` on separate lines without backticks. Check which issues GitHub actually linked for closure. Reference outstanding observation, deployment, decision or separate repair work without closing it. Give the trigger, expected result and where to record it. Update actual merge, deployment and verification status as established. Before authorized branch cleanup, confirm integration and check for active work and dependent branches.
+- **Closure.** [Check what survives](playbook.md#verification-and-stopping) before using closing keywords. Include only issues the intended merge should resolve. In the PR targeting the default branch, [repeat the keyword for each issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), for example `Closes #41` and `Closes #45` on separate lines without backticks. Check which issues GitHub actually linked for closure. Reference outstanding observation, deployment, decision or separate repair work without closing it. Update actual merge, deployment and verification status as established. Before authorized branch cleanup, confirm integration and check for active work and dependent branches.
 
 ## Write for the decision
 
@@ -50,7 +51,10 @@ From a long investigation, cut the chronology (“checked settings, compared dri
 >
 > [Replay results](#replay-evidence) cover retries and distinct deliveries. **Existing duplicates remain.** The inventory maintainer should review the plan in `#42` to reconcile old rows and seed delivery IDs before rollout.
 >
-> `Closes #41` · Related `#42` and `#43`
+> ```md
+> Closes #41
+> Related to #42 and #43
+> ```
 
 ### Follow-up · Confirm provider behavior
 
