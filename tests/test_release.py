@@ -54,6 +54,56 @@ def commit(repo, label):
     return r.git(repo, "rev-parse", "HEAD").decode().strip()
 
 
+class InstallationLinks(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name).resolve()
+        self.agents = self.home / ".agents/skills"
+        self.codex = self.home / ".codex/skills"
+        for folder in (self.agents, self.codex):
+            folder.mkdir(parents=True)
+
+    def test_fresh_install_and_existing_links(self):
+        self.assertEqual(r.installation_link(self.home, None), self.agents / "dock108-engineering")
+        for folder in (self.agents, self.codex):
+            for name in ("dock108-engineering", "cleanup-harness"):
+                link = folder / name
+                with self.subTest(link=link):
+                    link.symlink_to(self.home / "missing")
+                    self.assertEqual(r.installation_link(self.home, None), link)
+                    self.assertEqual(r.installation_link(self.home, link), link)
+                    link.unlink()
+
+    def test_existing_chain_requires_selecting_inner_link(self):
+        inner = self.codex / "cleanup-harness"
+        outer = self.agents / inner.name
+        outer.symlink_to(inner)
+        inner.symlink_to(self.home / "checkout")
+        self.assertEqual(r.installation_link(self.home, inner), inner)
+        for choice in (None, outer, self.agents / "dock108-engineering"):
+            with self.assertRaises(ValueError):
+                r.installation_link(self.home, choice)
+
+    def test_reject_duplicate_names_real_directories_and_custom_paths(self):
+        current = self.agents / "dock108-engineering"
+        legacy = self.codex / "cleanup-harness"
+        current.symlink_to(self.home / "checkout")
+        legacy.symlink_to(current)
+        for choice in (None, current, legacy):
+            with self.assertRaises(ValueError):
+                r.installation_link(self.home, choice)
+        self.assertEqual(legacy.readlink(), current)
+        current.unlink()
+        legacy.unlink()
+        with self.assertRaises(ValueError):
+            r.installation_link(self.home, self.home / "other")
+        legacy.mkdir()
+        with self.assertRaises(ValueError):
+            r.installation_link(self.home, None)
+        self.assertTrue(legacy.is_dir())
+
+
 class Release(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

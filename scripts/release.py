@@ -348,13 +348,34 @@ def schedule(enable):
         AGENT.unlink(missing_ok=True)
 
 
+def installation_link(home, requested):
+    """Select one discovery path without moving existing installations."""
+    paths = [home / folder / "skills" / name
+             for folder in (".agents", ".codex")
+             for name in ("dock108-engineering", "cleanup-harness")]
+    existing = [path for path in paths if path.is_symlink() or path.exists()]
+    if requested is None:
+        require(len(existing) <= 1, "multiple skill entries, check links and select with --link")
+        link = existing[0] if existing else paths[0]
+    else:
+        link = requested.absolute()
+        require(link in paths, "unexpected skill path")
+    for other in existing:
+        if other != link:
+            # Preserve a direct .agents -> .codex chain (or its reverse).
+            require(other.name == link.name and other.is_symlink() and other.readlink() == link,
+                    "conflicting skill entries")
+    require(link.is_symlink() or not link.exists(), "refusing to replace a directory")
+    return link
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("install", "check", "status", "rollback",
                         "pause", "pin", "resume", "enable", "disable", "uninstall"))
     parser.add_argument("--review-pr", type=int)
     parser.add_argument("--previous", type=Path)
-    parser.add_argument("--link", type=Path, default=Path.home() / ".agents/skills/cleanup-harness")
+    parser.add_argument("--link", type=Path, help="skill link to manage for an existing chain")
     args = parser.parse_args()
     store = Store(ROOT)
     action = args.action
@@ -364,24 +385,16 @@ def main():
         return "enable complete"
     with store.lock():
         if action == "install":
-            for folder in (".codex", ".agents"):
-                other = Path.home() / folder / "skills/cleanup-harness"
-                if other != args.link.absolute() and (other.is_symlink() or other.exists()):
-                    require(other.is_symlink() and other.readlink() == args.link.absolute(),
-                            "select the existing skill entry")
+            link = installation_link(Path.home(), args.link)
             source = Path(__file__).resolve()
             repo = source.parents[1]
             require(source.read_bytes() == git(repo, "show", "HEAD:scripts/release.py"),
                     "bootstrap differs from committed source")
             if args.review_pr is None:
                 head = main_head(api)
-                require(head == git(Path(__file__).resolve().parents[1], "rev-parse",
-                                    "HEAD").decode().strip(), "expected upstream main")
+                require(head == git(repo, "rev-parse", "HEAD").decode().strip(), "expected upstream main")
                 qualify(api, head)
-            require(args.link.absolute() in [Path.home() / d / "skills/cleanup-harness"
-                                           for d in (".codex", ".agents")], "unexpected skill path")
-            store.install(Path(__file__).resolve().parents[1], args.link.absolute(),
-                          args.review_pr, args.previous)
+            store.install(repo, link, args.review_pr, args.previous)
         elif action == "check":
             return store.check()
         elif action in ("rollback", "pause", "pin", "resume"):

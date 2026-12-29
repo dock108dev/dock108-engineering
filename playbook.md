@@ -5,27 +5,13 @@
 The request defines scope and authority for coordinated and direct work. Carry forward current authorization and corrections. Selecting a guide adds expertise without widening permission. The target supplies its own requirements, instructions and commands. If required guidance is unavailable, preserve the affected work and report the gap.
 
 - Keep discussion, investigation, planning and prompt drafting read-only unless changes are requested. Provide the requested answer or artifact. Use [engineering review](engineering-review.md) for consequential decisions and [product verification](product-verification.md) for user-facing claims. These routes do not trigger cleanup.
-- For repository work, check the relevant [starting state](#establish-the-starting-state), preserve [audit inputs](#protect-audit-inputs) and [existing work](#make-authorized-repairs). During implementation or remediation carry authorized work through [verification](#verification-and-stopping) and [handoff](#final-report). Consult other domains only for affected dependencies.
+- For repository work, check the relevant [starting state](#establish-the-starting-state), preserve [audit inputs](#protect-audit-inputs) and [existing work](#make-authorized-repairs). During implementation or remediation carry authorized work through [verification](#verification-and-stopping) and [handoff](#final-report). Use [specialist guides](#route-the-prompts) for affected dependencies. For [cleanup and audits](#cleanup-requests), establish breadth and edit permission first.
 - For GitHub work, [maintain issues and PRs](github.md) within existing authority. Reading, writing and merging have distinct permissions.
 - **Stop** ends the assignment immediately. Respect the agreed endpoint. Deployment alone grants no ongoing monitoring authority. For requested monitoring, honor the specified window and limits.
 
-### Cleanup requests
-
-| Request | Breadth | Action |
-| --- | --- | --- |
-| “Run the cleanup harness” or “run the relevant cleanup prompts” | Local staged, unstaged, and relevant untracked changes, plus affected callers, contracts, tests, and docs | Implement supported cleanup and verify it |
-| “Run cleanup for this branch” | Branch changes against the identified base, plus local changes and affected paths | Implement supported cleanup and verify it |
-| “Run broader cleanup” or “clean up the whole repo” | Named subsystem or entire repository, as requested | Implement supported cleanup and verify it |
-| “Full audit,” “review only,” or “no edits” | Entire repository for a full audit; otherwise the requested scope | Inspect and report without changing target files or the Git index |
-| “Full audit and fix the findings” | Entire repository | Review applicable areas and implement supported in-scope fixes |
-| “Full SSOT review” | Every supported user-facing flow and product data set in the requested target | Follow the [SSOT review playbook](ssot-review.md). Apply supported repairs when requested |
-| “Full documentation review” | Supported reader tasks and maintained documentation in the requested target | Follow the [documentation review playbook](docs-review.md). Apply supported repairs when requested |
-
-An explicitly named prompt, directory, issue, or subsystem narrows the work unless the user says otherwise. A larger scope expands coverage, not permission to change product behavior or perform external actions.
+An explicitly named prompt, directory, issue, or subsystem narrows the work unless the user says otherwise. Broader coverage grants no additional permission to change product behavior or perform external actions.
 
 Verify functional behavior, security and recovery where affected, including frontend behavior. Redesign, visual polish, usability studies and design acceptance require their own scope. Preserve future tasks and leave archived plans out of current gates.
-
-For an ordinary cleanup request with a clean working tree and no named scope or range, perform a bounded read-only triage of repository instructions, manifests, workflows, documented checks, and obvious inconsistencies. Report that there is no local diff. Do not silently audit the whole repository, select an arbitrary previous commit, or manufacture edits. In cleanup mode, explain and fix concrete routine issues found during triage. Stop after checking those fixes. Defer unrelated findings instead of launching a broader review.
 
 ## Establish the starting state
 
@@ -45,9 +31,27 @@ For substantial work spanning people or sessions, use the project's existing rec
 - **On resumption**, check current instructions and corrections against the record, actual branch, diff and running candidate. Keep the latest decision visible and preserve history without reviving superseded proposals. Match each result to the inputs it covered. Recheck affected behavior after intervening changes, including previously failed attempts. [Reconcile outstanding requirements](#verification-and-stopping) and pick up at the first unresolved action.
 - **Around a blocker**, name the exact action, affected milestone and missing evidence or authority. Continue independent work. When it clears, reconcile any intervening changes and verify the joined result.
 
+## Cleanup requests
+
+For maintenance and audits, use the request to set the scope before [selecting guides](#route-the-prompts).
+
+| Request | Breadth | Action |
+| --- | --- | --- |
+| “Clean up my changes”, “run the relevant cleanup prompts” or “run the cleanup harness” | Local staged, unstaged, and relevant untracked changes, plus affected callers, contracts, tests, and docs | Implement supported cleanup and verify it |
+| “Run cleanup for this branch” | Branch changes against the identified base, plus local changes and affected paths | Implement supported cleanup and verify it |
+| “Run broader cleanup” or “clean up the whole repo” | Named subsystem or entire repository, as requested | Implement supported cleanup and verify it |
+| “Full audit,” “review only,” or “no edits” | Entire repository for a full audit; otherwise the requested scope | Inspect and report without changing target files or the Git index |
+| “Full audit and fix the findings” | Entire repository | Review applicable areas and implement supported in-scope fixes |
+| “Full SSOT review” | Every supported user-facing flow and product data set in the requested target | Follow the [SSOT review playbook](ssot-review.md). Apply supported repairs when requested |
+| “Full documentation review” | Supported reader tasks and maintained documentation in the requested target | Follow the [documentation review playbook](docs-review.md). Apply supported repairs when requested |
+
+For an ordinary cleanup request with a clean working tree and no named scope or range, perform a bounded read-only triage of repository instructions, manifests, workflows, documented checks, and obvious inconsistencies. Report that there is no local diff. Do not silently audit the whole repository, select an arbitrary previous commit, or manufacture edits. In cleanup mode, explain and fix concrete routine issues found during triage. Stop after checking those fixes. Defer unrelated findings instead of launching a broader review.
+
 ## Route the prompts
 
-When coordinating maintenance, consider all eight areas below and read only the selected prompts. A full audit considers every applicable area, including unchanged implementation. A clean tree does not narrow that request.
+For an implementation, investigation or focused review, select only the rows that help with the requested task. For example, a retry fix may need recovery, persistence and test guidance. Keep edits within the original assignment.
+
+When coordinating cleanup, consider all eight areas below. Read selected guides in full and combine overlapping checks. A full audit considers every applicable area, including unchanged implementation. A clean tree does not narrow that request.
 
 A full audit can check documentation accuracy and decision ownership without tracing every reader journey or data set. Reserve the two end-to-end reviews above for explicit requests. Report the depth actually covered and any skipped inspection. A command check or a single traced flow cannot establish full review coverage.
 
@@ -80,7 +84,7 @@ For read-only work, give findings and any requested evidence or proposed fixes i
 
 When repairs are authorized, make routine evidence-backed fixes directly. Preserve product intent, user data, unrelated edits, staged work, retained evidence, editable masters, installed builds and prepared review artifacts. Keep frozen builds intact. For a fixed candidate, work separately and identify the resulting source changes. Keep unrelated work in place, including future tasks. Change staging or tracking only where authorized. Do not reset, automatically stash, reformat unrelated files or stage all changes as preparation.
 
-Shared prompt language about implementation remains bounded by this run's selected scope and audit-only setting. Do not turn a targeted CI change into a new integrations project or a structure review into an architecture rewrite. Record consequential out-of-scope discoveries as bounded follow-ups.
+Implementation advice in any guide remains bounded by the requested scope and mode. Do not turn a targeted CI change into a new integrations project or a structure review into an architecture rewrite. Record consequential out-of-scope discoveries as bounded follow-ups.
 
 A guide alone grants no authority for commits, pushes, signing, publication, release, deployment, access to private or production data, live collection, real migrations, spending, external operations or replacing installed builds. Respect authentication, spending ceilings and other permission boundaries. Reuse existing authorization within its limits.
 
@@ -119,7 +123,7 @@ Preserve failed results and state unmet requirements. A verified no-change resul
 Summarize routine work briefly. Explain consequential decisions, their effects and remaining uncertainty. Include the following as applicable.
 
 - **Scope and status:** target, mode, comparison/range if any, and `complete`, `blocked`, or `unverified`. Limit completion to the agreed outcome. Unmet required inspection stays blocked or unverified.
-- **Routing:** selected prompts and reasons; concise reasons for skipped prompts. Group skips when the same reason applies.
+- **Coverage:** for cleanup or audits, explain which areas applied and group skips by reason.
 - **Result:** concrete changes, or prioritized audit findings with file/evidence references and practical impact. State explicitly when no changes were warranted.
 - **Verification:** lead with the behaviors actually checked, why they matter, actual outcomes, and important evidence limits; then commands/counts as useful detail. Include failures, skipped required checks, and uncertainty about pre-existing failures. For a test audit, report [discovery, mapping, assertion review, selection and execution](testing.md#reconcile-audit-coverage) separately, with gaps and sampling limits.
 - **Remaining work:** consequential unresolved items, why each remains, and its next action. Distinguish source changes, commit and push status, local checks, hosted CI, installation, deployment, artifact qualification, owner acceptance and release approval.

@@ -7,8 +7,8 @@ Use the [prompt feedback template](.github/ISSUE_TEMPLATE/prompt-feedback.md) fo
 ## Make a change
 
 1. Fork and clone the repository, then create a topic branch.
-2. Keep the coordinator small. Put shared scope and stopping rules in `playbook.md`, domain guidance in the relevant prompt, and user-facing usage in `README.md`.
-3. Preserve the distinction between audit and implementation, respect target-repository instructions, and avoid adding unbounded cleanup or implied external authorization.
+2. Keep [the skill](SKILL.md) as the single task router. Preserve [the legacy entry point](harness.md) as a pointer. Put shared scope and stopping rules in `playbook.md`, domain guidance in the relevant prompt, and user-facing usage in `README.md`.
+3. Respect target-repository instructions. Keep audits read-only and repairs within the requested scope. Never imply permission for external actions.
 4. Use repository-relative links and portable examples. Do not include personal paths, credentials, private customer data, or real sensitive reproduction material.
 5. Run the checks below and describe the problem, resulting behavior, and verification in your pull request.
 

@@ -17,8 +17,8 @@ class BundleValidationTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("Example document.\n")
         (self.root / "SKILL.md").write_text(
-            "---\nname: cleanup-harness\ndescription: A fixture skill.\n---\n"
-            "Read [the coordinator](harness.md).\n"
+            "---\nname: dock108-engineering\ndescription: A fixture skill.\n---\n"
+            "Read [the playbook](playbook.md).\n"
         )
 
     def write_readme(self, text):
@@ -29,9 +29,9 @@ class BundleValidationTests(unittest.TestCase):
         self.assertEqual(validate(self.root), [])
 
     def test_missing_required_file(self):
-        (self.root / "harness.md").unlink()
+        (self.root / "playbook.md").unlink()
         errors = validate(self.root)
-        self.assertTrue(any("Missing required file: harness.md" in e for e in errors))
+        self.assertTrue(any("Missing required file: playbook.md" in e for e in errors))
         self.assertTrue(any("broken local link" in e for e in errors))
 
     def test_broken_reference_link(self):
@@ -75,6 +75,11 @@ class BundleValidationTests(unittest.TestCase):
         errors = self.write_readme("<<<<<<< HEAD\nUnfinished  \n=======\n")
         self.assertTrue(any("merge-conflict marker" in e for e in errors))
         self.assertTrue(any("trailing whitespace" in e for e in errors))
+
+    def test_legacy_name_is_not_the_distributed_skill(self):
+        skill = self.root / "SKILL.md"
+        skill.write_text(skill.read_text().replace("dock108-engineering", "cleanup-harness"))
+        self.assertIn("SKILL.md: expected name dock108-engineering", validate(self.root))
 
     def test_invalid_skill_metadata_fails(self):
         (self.root / "SKILL.md").write_text("---\nname: wrong\n---\n")

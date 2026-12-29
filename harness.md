@@ -1,15 +1,7 @@
 # Dock108 Engineering
 
-Keep the requested task and [scope](playbook.md#scope-and-mode). Read the relevant route from this same resolved installation. A question can stay brief.
-
-- Review an approach, plan or lead prompt with [engineering review](engineering-review.md). During implementation use it for consequential choices.
-- Use [product verification](product-verification.md) for user tasks, including [unavailable live events](product-verification.md#when-the-event-is-unavailable). For recurring delays or capacity failures [trace the operation](engineering-review.md#trace-a-performance-problem).
-- For substantial work spanning people or sessions, [coordinate and resume](playbook.md#coordinate-and-resume).
-- For issue and PR work, follow [GitHub guidance](github.md) within existing authority.
-- Run [weekly dependency maintenance](weekly.md) only when explicitly invoked. A discussion, prompt draft, full audit or update check never starts it.
+This entry point supports existing instructions that open `harness.md`. Follow the [Dock108 Engineering skill](SKILL.md) in this same directory for the user's task. If you already loaded it, continue with the selected guides.
 
 ## Cleanup harness
 
-For “run the cleanup harness” or “run the relevant cleanup prompts”, read [the playbook](playbook.md) and [prompt catalog](README.md#prompt-catalog). Establish the starting state, scope and edit permission.
-
-Follow the [routing table](playbook.md#route-the-prompts) for maintenance, including a full audit. For explicitly requested full [documentation](docs-review.md) or [SSOT](ssot-review.md) reviews start there. Route authorized repairs to the affected domains. Read selected prompts in full, combine overlapping work and follow the playbook through [verification](playbook.md#verification-and-stopping) and [handoff](playbook.md#final-report).
+“Run the cleanup harness” still requests [scoped maintenance](playbook.md#cleanup-requests). Opening this file alone starts no cleanup.

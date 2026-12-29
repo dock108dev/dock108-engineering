@@ -2,41 +2,40 @@
 
 [![Validate](https://github.com/dock108dev/dock108-engineering/actions/workflows/validate.yml/badge.svg)](https://github.com/dock108dev/dock108-engineering/actions/workflows/validate.yml)
 
-Engineering guidance for coding agents, including the original cleanup harness. One entry point inspects a project's current state, selects relevant maintenance prompts, makes scoped repairs, verifies them, and stops when the agreed work is complete.
-
-The shared process lives here. Your target repository supplies its own instructions, product constraints, and verification commands. These are Markdown instructions, not an autonomous service or a guarantee that an agent will find every defect.
+Dock108 Engineering helps coding agents review a plan, implement a change, verify a user task and hand work over for review. The same [skill](SKILL.md) also handles investigations, repository maintenance and audits. Your request defines the work. The target project supplies its instructions, constraints and checks.
 
 ## Quick start with any coding agent
 
-Clone this repository somewhere outside the project you want to clean up:
+Clone the guidance outside your target project.
 
 ```sh
 git clone https://github.com/dock108dev/dock108-engineering.git
 ```
 
-In your target project's chat, give the agent the actual path to this clone:
+In the target project's chat, supply the clone's actual path and the outcome you want. Here’s a request for a plan review.
 
-> Read harness.md in my dock108-engineering clone at PATH_TO_CLONE, then run the cleanup harness for this target repository.
+> Read PATH_TO_CLONE/SKILL.md. Review the plan for retrying failed imports. Where could a retry create duplicate records? No edits.
 
-Start with [the coordinator](harness.md); it follows [the playbook](playbook.md) and loads only the applicable prompts. An agent needs access to both repositories. For agents without local file access, provide the coordinator, playbook, and relevant prompt contents along with the target's files and instructions.
+For implementation, give the agent the scope and a way to tell whether the change works.
+
+> Read PATH_TO_CLONE/SKILL.md. Fix the duplicate import and verify that retrying after an interruption leaves exactly one record. Keep the changes local.
+
+The agent needs access to both directories. If it cannot read local files, provide the skill, [shared playbook](playbook.md), relevant guides and target files together.
 
 ## Install as a Codex skill
 
-For isolated versions, rollback and optional macOS automatic updates, use the [verified installer](docs/install.md). The traditional linked installation remains available.
-
-On macOS or Linux, clone once and link the whole repository into your personal skills directory:
+Use the [verified installer](docs/install.md) for isolated versions, rollback and optional automatic updates on macOS. [Check for an existing installation](docs/install.md#existing-installations) first. For a fresh linked installation on macOS or Linux, run these commands from the root of the clone above.
 
 ```sh
-mkdir -p "$HOME/.local/share" "$HOME/.agents/skills"
-git clone https://github.com/dock108dev/dock108-engineering.git "$HOME/.local/share/dock108-engineering"
-ln -s "$HOME/.local/share/dock108-engineering" "$HOME/.agents/skills/cleanup-harness"
+mkdir -p "$HOME/.agents/skills"
+ln -s "$(pwd -P)" "$HOME/.agents/skills/dock108-engineering"
 ```
 
-If you already have a clone, link its absolute path instead. Do not overwrite an existing skill directory. On Windows, or where symlinks are unavailable, copy the entire clone into your personal `.agents/skills/cleanup-harness` directory; keep the supporting Markdown files beside `SKILL.md`.
+Keep one entry. Where links are unavailable, copy the entire clone to `.agents/skills/dock108-engineering` under your home directory. Keep the supporting files together.
 
-Start a new chat in the target project and say **“Run the cleanup harness for this repo”**, or explicitly invoke **`$cleanup-harness`**. If the skill is not listed, reopen the agent session or use the explicit coordinator path above. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+Start a fresh chat in the target project and try **`$dock108-engineering`** with a task, such as “Verify that I can open the first search result and use its details.” If [skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) is unavailable, use the explicit file path above.
 
-To update a linked installation, review upstream changes and run `git pull --ff-only` in its clone. Copied installations need to be refreshed manually. The installed clone determines which version runs; check out a reviewed commit to keep a fixed version. No background updates or external service accounts are required.
+To update a linked installation, review upstream changes and run `git pull --ff-only` in its clone. Refresh copies manually. The checked-out revision and local edits determine which guidance runs.
 
 ### Verify the installed or proposed bundle
 
@@ -46,55 +45,57 @@ Before distribution, run `python3 scripts/bundle.py --commit HEAD` in the clone 
 
 ## Optional runtime hooks
 
-[Build and verify the local Codex hooks](docs/hooks.md) for measured test repetitions, long monitoring windows and Hook Review. Installation is separate from the skill updater.
-
-## Choose the scope
-
-| Say | Result |
-| --- | --- |
-| “Run the relevant cleanup prompts” | Clean up staged, unstaged, and relevant untracked changes, plus affected code |
-| “Run cleanup for this branch against BASE” | Review the branch diff and affected behavior, then make supported repairs |
-| “Run cleanup for the backend” | Limit implementation and checks to that subsystem and its affected contracts |
-| “Audit our test cases for value, no edits” | Review each in-scope test's purpose, assertions, and gaps; report what it protects |
-| “Improve our tests and make CI results meaningful” | Repair supported test weaknesses and summarize what ran, why it matters, and what remains unproven |
-| “Prune weak tests in this subsystem” | Remove or consolidate demonstrated waste while preserving distinct behavior, security, and compatibility contracts |
-| “Make local testing selective instead of rerunning full CI” | Discover stack-supported selection/caching, implement a bounded integration where appropriate, and explain fallback rules |
-| “Overhaul our CI for faster feedback and less waste” | Establish gate authority and a measured baseline, then improve selection, setup, scheduling, and reporting without concealing failures |
-| “Run broader cleanup across this repo” | Consider all applicable maintenance areas across the repository |
-| “Run a full audit, no edits” | Review the repository and report findings without changing source or configuration |
-| “Run a full audit and fix the findings” | Review broadly and implement supported in-scope repairs |
-| “Run a full SSOT review, starting with FLOW” | Prove one real journey, then cover every user-facing flow and data set through process identity, lineage, and timing |
-| “Run a full documentation review, starting with TASK” | Follow one documented task, then reconcile reader journeys with the maintained and published documentation |
-
-With a clean tree and no named range, expect bounded triage. A full audit considers all eight maintenance areas. Ask separately for a full documentation or SSOT review when you want end-to-end coverage. See [scope and mode](playbook.md#scope-and-mode).
+The [Codex hooks](docs/hooks.md) advise on repeated tests and long monitoring windows. They install separately.
 
 ## Prompt catalog
 
-- [Engineering review](engineering-review.md) for substantial plans, implementation choices and lead prompts. Try “Challenge this migration plan and draft the assignment. No edits.”
-- [Assignment continuity](playbook.md#coordinate-and-resume) for shared work. Try “Resume from the current issue and verify the combined fix.”
-- [Performance investigation](engineering-review.md#trace-a-performance-problem) for recurring delays. Try “Our writes are fast but readers time out. Find where the time goes.”
-- [Product verification](product-verification.md) for an observable outcome. If a live event is missing, [check what can be verified now](product-verification.md#when-the-event-is-unavailable). Try “Verify that I can open the first search result and use its details.”
-- [GitHub issues and PRs](github.md) for authorized project updates or draft text. Try “Draft a comment explaining what changed after the replay. Do not post.”
-- [Weekly maintenance](weekly.md) for explicitly requested dependency work across selected repositories. Configure authority privately. No background maintenance runs.
+| Task | Example request |
+| --- | --- |
+| [Engineering review](engineering-review.md) | Challenge this migration plan and draft a lead assignment. No edits. |
+| [Implementation and continuity](playbook.md#coordinate-and-resume) | Resume the import fix from the current issue and verify the combined changes. |
+| [Performance investigation](engineering-review.md#trace-a-performance-problem) | Our writes are fast but readers time out. Find where the time goes. |
+| [Product verification](product-verification.md) | Verify search through opening a result. If a live event is missing, [check what can be verified now](product-verification.md#when-the-event-is-unavailable). |
+| [Issue and PR work](github.md) | Draft a comment explaining what changed after the replay. Do not post. |
+| [Maintenance and audits](playbook.md#cleanup-requests) | Clean up the current diff and verify the affected behavior. |
+| [Weekly dependency maintenance](weekly.md) | Run weekly dependency maintenance across my configured repositories. |
 
-- [Repository cleanup](cleanup.md): structure, readability, file-size review, ignores, and tracked artifacts.
-- [Documentation](docs.md): current documentation, comments, links, and documented workflows.
-- [Full documentation review](docs-review.md): verify reader journeys, authoritative claims, and published surfaces, starting with the [Predict configuration pilot](docs-review-predict-pilot.md).
-- [Backend and database](backend-db-cleanup.md): integrity, transactions, jobs, migrations, contracts, and recovery.
-- [Error handling](abend.md): failure diagnosis, retries, cancellation, and operational clarity.
-- [Security](security.md): trust boundaries, dependencies, secrets, and supported repairs.
-- [Sources of truth](ssot.md) covers who authorizes a rule, which workflows it affects and when dormant paths can be retired.
-- [Full SSOT review](ssot-review.md): trace operations and data through the normal product, starting with the [Predict pilot](ssot-review-predict-pilot.md).
-- [Test value, pruning, and efficient verification](testing.md): independent behavior contracts, evidence-based pruning, suitable verification methods, and stack-supported local selection.
-- [CI design and efficiency](ci.md): gate authority, measured waste, safe affected-work planning, event responsibilities, secure execution, and meaningful reporting.
+Weekly maintenance requires an explicit request and private configuration.
 
-For standalone use, keep the [playbook](playbook.md#scope-and-mode) beside the prompt. Try “Use docs.md to check the quickstart, no edits.” The agent should preserve your files and staging and tell you which steps it could verify. Design reviews require an explicit request. Existing frontend behavior still gets relevant functional checks.
+### Specialist guides
 
-CI improvements compare feedback time and compute use; another project's savings are not a target for yours. Test pruning needs evidence that useful protection remains. These prompts do not install a selector, change repository settings, or establish savings merely by being updated.
+Use the [selection table](playbook.md#route-the-prompts) during implementation, investigation, verification or cleanup. For the import fix above, trace what gets stored, check how failures trigger retries and test the result after an interruption.
+
+- [Backend and database](backend-db-cleanup.md) covers APIs, transactions, jobs and recovery.
+- [Error handling](abend.md) covers diagnosis, retries, timeouts and cancellation.
+- [Testing](testing.md) covers behavior contracts, pruning and efficient test selection.
+- [Repository cleanup](cleanup.md) covers structure, readability, ignore rules and tracked artifacts.
+- [Documentation](docs.md) covers reader tasks, commands and links. For a [full documentation review](docs-review.md), see the [configuration pilot](docs-review-predict-pilot.md).
+- [Security](security.md) covers trust boundaries, dependencies and authorized repairs.
+- [Sources of truth](ssot.md) covers decision ownership, shared rules and safe retirement. For a [full SSOT review](ssot-review.md), see the [data lineage pilot](ssot-review-predict-pilot.md).
+- [CI design and efficiency](ci.md) covers required checks, selection, execution and reporting.
+
+For standalone use, keep the [playbook](playbook.md#scope-and-mode) beside the guide. Try “Use docs.md to check the quickstart, no edits.”
+
+## Choose the scope
+
+Name a file, subsystem, branch base or whole repository when it matters. A review stays read-only. An implementation request authorizes repairs within its scope. Existing frontend behavior gets relevant functional checks. Design review requires a separate request.
+
+| Maintenance request | Coverage |
+| --- | --- |
+| “Clean up my changes” or “Run the relevant cleanup prompts” | Staged, unstaged and relevant untracked changes plus affected callers, tests and docs |
+| “Run cleanup for this branch against BASE” | Branch diff, local changes and affected behavior |
+| “Run cleanup for the backend” | That subsystem and its affected contracts |
+| “Audit our test cases for value, no edits” | Test purpose, assertions, gaps and distinct protections |
+| “Run broader cleanup across this repo” | All applicable maintenance areas across the repository |
+| “Run a full audit, no edits” or “Run a full audit and fix the findings” | Consider all eight areas, with repairs only in the second case |
+| “Run a full SSOT review, starting with FLOW” | Trace user-facing flows and data sets through process identity, lineage and timing |
+| “Run a full documentation review, starting with TASK” | Reconcile reader journeys with maintained and published documentation |
+
+“Run the cleanup harness” still works as a request for scoped cleanup. With a clean tree and no named range, ordinary cleanup starts with bounded triage. See [scope and mode](playbook.md#scope-and-mode) for the exact rules.
 
 ## Boundaries
 
-The harness preserves existing work and product intent. It does not grant permission to commit, push, deploy, modify production data, spend money, or replace installed builds. Authorization already given in the session still applies. Inspect commands and diffs before approving consequential actions; prompts cannot enforce permissions independently of the agent that runs them.
+The [shared playbook](playbook.md) directs agents to preserve existing work and product intent. It does not grant permission to commit, push, deploy, modify production data, spend money, or replace installed builds. Authorization already given in the session still applies. Inspect commands and diffs before approving consequential actions. The agent and its tools control actual permissions.
 
 The agent should stop after completing and verifying the defined scope, or report a specific blocker. A passing local check is not hosted CI, owner acceptance, or release approval.
 
@@ -105,10 +106,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). With Python 3.10+ and Git:
 ```sh
 python3 scripts/validate.py
 python3 -m unittest discover -s tests -v
+python3 -B -m unittest discover -s evaluations -v
 git diff --check
 ```
 
-CI checks the exact distribution, local Markdown links, portable paths, skill metadata, text hygiene, and the validator's behavior. Its Actions summary explains each check's purpose and actual result, with limits stated beside the results. It does not evaluate an agent's actual cleanup quality or the availability of external websites.
+CI checks the distribution, guide links, skill metadata, portable paths and text hygiene. It also exercises the installer, supporting tools and evaluation fixtures. Its Actions summary explains each check's purpose and actual result, with limits stated beside the results. It does not evaluate an agent's engineering decisions or the availability of external websites.
 
 Report ordinary bugs through [GitHub issues](https://github.com/dock108dev/dock108-engineering/issues). Report security issues privately as described in [security policy](.github/SECURITY.md). Repository protection policy is documented in [the maintainer guide](.github/MAINTAINERS.md).
 

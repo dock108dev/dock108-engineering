@@ -128,8 +128,8 @@ def validate(root):
             errors.append("SKILL.md: missing frontmatter")
         else:
             fields = dict(re.findall(r"^([a-z-]+): (.+)$", match.group(1), re.M))
-            if fields.get("name") != "cleanup-harness":
-                errors.append("SKILL.md: expected name cleanup-harness")
+            if fields.get("name") != "dock108-engineering":
+                errors.append("SKILL.md: expected name dock108-engineering")
             if not fields.get("description", "").strip():
                 errors.append("SKILL.md: missing description")
     return errors

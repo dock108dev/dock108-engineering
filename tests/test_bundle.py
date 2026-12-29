@@ -33,13 +33,29 @@ class DistributionTests(unittest.TestCase):
                 self.assertIn("playbook.md#scope-and-mode", LINK.findall(
                     markdown_prose((ROOT / name).read_text())))
 
+    def test_one_skill_routes_engineering_and_maintenance(self):
+        def links(name):
+            return set(LINK.findall(markdown_prose((ROOT / name).read_text())))
+
+        self.assertIn("SKILL.md", links("README.md"))
+        self.assertIn("SKILL.md", links("harness.md"))
+        routes = links("SKILL.md")
+        self.assertNotIn("harness.md", routes)
+        self.assertTrue({"engineering-review.md", "product-verification.md", "weekly.md",
+                         "playbook.md#scope-and-mode", "playbook.md#cleanup-requests",
+                         "playbook.md#route-the-prompts", "playbook.md#verification-and-stopping",
+                         "playbook.md#final-report"} <= routes)
+        domains = {"cleanup.md", "docs.md", "backend-db-cleanup.md", "abend.md",
+                   "security.md", "ssot.md", "testing.md", "ci.md"}
+        for source in ("playbook.md", "README.md"):
+            self.assertEqual(domains - links(source), set(), source)
+
     def test_review_routes_in_this_distribution(self):
         for domain in ("docs", "ssot"):
             guide = f"{domain}-review.md"
             pilot = f"{domain}-review-predict-pilot.md"
             for source, target in [
-                ("SKILL.md", "harness.md"), ("harness.md", "playbook.md"),
-                ("harness.md", guide), ("playbook.md", guide), ("README.md", guide),
+                ("SKILL.md", guide), ("playbook.md", guide), ("README.md", guide),
                 (f"{domain}.md", guide), (guide, pilot), ("README.md", pilot),
             ]:
                 with self.subTest(source=source, target=target):
@@ -48,8 +64,8 @@ class DistributionTests(unittest.TestCase):
 
     def test_workflow_routes_reach_exported_guidance(self):
         for destination, sources in (
-            ("github.md", ("harness", "playbook", "docs", "ci")),
-            ("playbook.md#coordinate-and-resume", ("harness", "engineering-review")),
+            ("github.md", ("SKILL", "playbook", "docs", "ci")),
+            ("playbook.md#coordinate-and-resume", ("SKILL", "engineering-review")),
             ("playbook.md#verification-and-stopping",
              ("github", "product-verification", "ssot-review", "docs-review")),
             ("ssot.md#establish-authority",
@@ -57,9 +73,9 @@ class DistributionTests(unittest.TestCase):
             ("product-verification.md#check-completeness",
              ("testing", "ssot-review", "backend-db-cleanup")),
             ("product-verification.md#when-the-event-is-unavailable",
-             ("harness", "playbook", "engineering-review", "testing")),
+             ("SKILL", "playbook", "engineering-review", "testing")),
             ("engineering-review.md#trace-a-performance-problem",
-             ("harness", "product-verification", "backend-db-cleanup", "ci")),
+             ("SKILL", "product-verification", "backend-db-cleanup", "ci")),
         ):
             name, _, fragment = destination.partition("#")
             for source in sources:

@@ -1,4 +1,4 @@
-# Documentation and Repository Cleanup Implementation Prompt
+# Documentation and repository hygiene
 
 Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work. Focus on the requested reader task. Clean up artifacts or change tracking only when authorized.
 

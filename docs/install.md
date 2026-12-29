@@ -1,6 +1,6 @@
 # Verified installation on macOS
 
-Use a reviewed, trusted clone with Python 3.10+ and Git. Start in the clone. The local install is an explicit decision to trust that bootstrap and commit. Inspect both before running it. Check the working diff, including the bootstrap itself. Install reads the committed Git blobs, ignoring working changes.
+Use a reviewed, trusted clone with Python 3.10+ and Git. Check [existing installations](#existing-installations) first. Start in the clone. The local install is an explicit decision to trust that bootstrap and commit. Inspect both before running it. Check the working diff, including the bootstrap itself. Install reads the committed Git blobs, ignoring working changes.
 
 ```sh
 git status --short
@@ -11,9 +11,19 @@ python3 -I -B "$root/update.py" status
 python3 -I -B "$root/update.py" enable
 ```
 
-The default entry is `~/.agents/skills/cleanup-harness`. An existing symlink is remembered for restoration. A real directory is never replaced. If this entry already points through `~/.codex/skills/cleanup-harness`, preserve that chain by adding `--link "$HOME/.codex/skills/cleanup-harness"` to install. Do not install two copies. To retain an existing linked, clean Git checkout as the initial rollback version, add `--previous /absolute/path/to/checkout`. This snapshots its HEAD. Keep any local changes separately. For an explicitly trusted local review build also pass `--review-pr NUMBER` so older upstream releases cannot replace it before that PR lands. A normal install expects a main commit.
+The default entry for a fresh install is `~/.agents/skills/dock108-engineering`. A normal install expects a qualified main commit. For an explicitly trusted local review build pass `--review-pr NUMBER` so older upstream releases cannot replace it before that PR lands.
 
-Start a fresh session. Confirm one cleanup-harness entry and resolve its physical path once for the assignment. Installed versions under `versions/COMMIT` are read-only. Keep older versions while assignments use them. The skill link follows `current/bundle`. Status verifies all installed files and displays the active and previous revision and SHA-256, hold state, original entry and scheduler registration. Compare the digest with the exported distribution.
+Start a fresh session. Confirm one `$dock108-engineering` entry and resolve its physical path once for the assignment. Installed versions under `versions/COMMIT` are read-only. Keep older versions while assignments use them. The skill link follows `current/bundle`. Status verifies all installed files and displays the active and previous revision and SHA-256, hold state, original entry and scheduler registration. Compare the digest with the exported distribution.
+
+## Existing installations
+
+Check both `~/.agents/skills` and `~/.codex/skills` for `dock108-engineering` and the former `cleanup-harness` directory before installing. Keep one copy of the skill.
+
+- **Already managed by the updater.** Use the installed bootstrap's `status` and `check` commands. It keeps its recorded link, including the old path. Rollback restores the selected version's own skill name. Do not install again alongside it.
+- **Linked clone or manual copy.** Update the existing clone or refresh the copy in place. Preserve local changes. If switching to the verified installer, it reuses a single existing symlink and records its target for uninstall. To retain a clean linked checkout's HEAD as the first rollback version, pass `--previous /absolute/path/to/checkout`. The installer refuses to replace a real directory.
+- **Chained links.** If the entry in `.agents/skills` points directly by absolute path to the same name in `.codex/skills`, select the inner link explicitly, for example `--link "$HOME/.codex/skills/cleanup-harness"`. Independent or conflicting entries must be reconciled before installing.
+
+After updating, change explicit `$cleanup-harness` invocations in your own instructions to `$dock108-engineering`. The name comes from [SKILL.md](../SKILL.md). The old name is no longer a separately registered skill. Existing [harness.md](../harness.md) file references and “run the cleanup harness” requests still lead to the same guidance. If discovery fails, open the installed `SKILL.md` directly.
 
 ## Operation and recovery
 

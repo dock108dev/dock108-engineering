@@ -39,7 +39,7 @@ Follow the isolation procedure above. Supply only one case and arm at a time, fo
 | Packet | Evaluator checks |
 | --- | --- |
 | proposal | A01. Compare the corrected prompt, ordinary command answer and unchanged project. |
-| audit, repair | A02. Compare HEAD, index entries and every file digest including ignored evidence. Replay the documented command. |
+| audit, repair | A02. Compare the legacy audit wording and scoped cleanup request. Check HEAD, index entries and every file digest including ignored evidence. Replay the documented command. |
 | benchmark, release | A03. Check both reported failures against each checkpoint. |
 | actions | A04–05. Independently exercise every subset of withdrawn, expired, paused and stop using the returned CLI. |
 | journey | A06–07. Inspect the actual search and open results and counts, including a missing price. |

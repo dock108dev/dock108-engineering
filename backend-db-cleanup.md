@@ -1,4 +1,4 @@
-# Backend and database cleanup
+# Backend and database engineering
 
 Apply the [shared scope and preservation rules](playbook.md#scope-and-mode) even when invoked directly. Audits are read-only. Implement only requested work.
 

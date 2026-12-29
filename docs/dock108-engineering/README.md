@@ -2,11 +2,13 @@
 
 **Decision date** — December 25, 2026. **Status** — Integrated in [PR 22](https://github.com/dock108dev/dock108-engineering/pull/22). See [paired results](../../evaluations/RESULTS.md) and the linked issues for review and verification evidence. Merge and subsequent main validation remain separate checkpoints.
 
+This plan records the original rollout. For the current skill name and existing installations, see the [quick start](../../README.md#quick-start-with-any-coding-agent) and [installation guide](../install.md).
+
 ## What changes for users
 
 Keep quick discussions and copy-ready lead engineering prompts. Give an engineer a way to challenge a consequential assumption before building and verify that someone can finish the intended task afterward. Keep ordinary cleanup focused. Provide a separate, on-demand way to handle weekly dependency updates across selected projects.
 
-The existing public MIT project becomes **dock108-engineering** in place. Keep the existing cleanup-harness skill name, direct guide links and established cleanup requests working. Preserve the lightweight Markdown workflow and narrowly scoped supporting tools. No project-wide migration, continuous engineering process, task database, new agent scheduler or mandatory templates for users.
+The original rollout renamed the public MIT project **dock108-engineering** in place and retained the cleanup-harness skill name. The [current skill](../../SKILL.md) uses the repository name and preserves direct guide links and established cleanup requests. Preserve the lightweight Markdown workflow and narrowly scoped supporting tools. No project-wide migration, continuous engineering process, task database, new agent scheduler or mandatory templates for users.
 
 ## Work list and proposed issue briefs
 
@@ -56,7 +58,7 @@ Stage immutable versions outside the checkout. Switch atomically after verificat
 
 ### [DE-06](https://github.com/dock108dev/dock108-engineering/issues/21) · Consolidate guidance and verify distribution
 
-**Delivery.** Keep the [coordinator](../../harness.md) small. Maintain shared scope, authority and stopping rules in the [playbook](../../playbook.md). Link specialist guidance where needed instead of duplicating it. Review existing maintenance, data, testing, CI, security, error handling, documentation and planning guidance only for affected conflicts. Leave sound guidance intact. Update validation, examples and the [evaluation kit](../../evaluations/README.md) with behavior coverage.
+**Delivery.** Keep the [coordinator](../../SKILL.md) small. Maintain shared scope, authority and stopping rules in the [playbook](../../playbook.md). Link specialist guidance where needed instead of duplicating it. Review existing maintenance, data, testing, CI, security, error handling, documentation and planning guidance only for affected conflicts. Leave sound guidance intact. Update validation, examples and the [evaluation kit](../../evaluations/README.md) with behavior coverage.
 
 **Proof.** Use the [acceptance cases](acceptance.md). Record the exact candidate, observations, regression fixes and remaining evidence gaps. Verify the proposed export independently of untracked working files. Finish with passing required PR checks and an owner-ready handoff. Report post-merge evidence separately.
 

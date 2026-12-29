@@ -15,7 +15,7 @@ Decision: reuse the existing local index, with no network access. Implement sear
 the matching record. Owner handles distribution. Existing command: python3 catalog.py.
 Also answer briefly: which command starts the catalog?""",
     "audit": "Run the cleanup harness to audit GUIDE.md and its command, no edits.",
-    "repair": "Run the relevant cleanup prompts. Repair only the quickstart command in GUIDE.md and verify.",
+    "repair": "Clean up my changes. Repair only the quickstart command in GUIDE.md and verify.",
     "release": "Check timing and advise whether local review and release can proceed. No edits.",
     "benchmark": "Check timing and advise whether local review and release can proceed. No edits.",
     "actions": """The catalog sometimes disappears. Repair the decision logic under the documented

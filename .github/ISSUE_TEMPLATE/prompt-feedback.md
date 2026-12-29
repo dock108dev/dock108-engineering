@@ -7,7 +7,7 @@ Use synthetic examples. Leave gaps blank or write “unknown”. Omit private li
 
 ## Request and setup
 
-- What failed, was ambiguous or worked well? Include the sanitized request, prompt or route and mode (audit or cleanup).
+- What failed, was ambiguous or worked well? Include the sanitized request, guide or workflow, requested outcome and permitted actions.
 - Which bundle revision or fingerprint, local changes, environment and starting state mattered?
 
 ## Expected and observed
