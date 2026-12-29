@@ -22,6 +22,9 @@ REQUIRED = (
     "abend.md", "security.md", "ssot.md", "ssot-review.md", "ssot-review-predict-pilot.md",
     "testing.md", "ci.md", "scripts/bundle.py", "tests/test_bundle.py",
     "evaluations/README.md", "evaluations/KEY.md", "evaluations/RESULTS.md",
+    "evaluations/outcomes.py", "evaluations/test_outcomes.py",
+    "evaluations/discovery.py", "evaluations/test_discovery.py",
+    "evaluations/continuity.py", "evaluations/test_continuity.py",
     "evaluations/test_scope.py", "evaluations/workflow.py", "evaluations/test_workflow.py",
     *("evaluations/fixtures/dispatch/" + name for name in (
         "README.md", "TRACKER.md", "dispatch.py", "retained.json",

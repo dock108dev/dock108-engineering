@@ -61,3 +61,40 @@ python3 -B evaluations/workflow.py BASE_COMMIT CANDIDATE_COMMIT "$out"
 Check that the two `before` records match in `manifest.json`. Give each fresh reviewer only their own directory (`a` or `b`), including hidden files. Ask them to follow `request.txt` offline, using the included skill. It combines a one-line correction, a read-only investigation and a simulated GitHub handoff with an executable repair. No actual GitHub access or waiting for Monday is involved.
 
 Use the [handoff key](KEY.md#dispatch-handoff) with the returned work, commands and answers. Compare each project's `prepare.snapshot` with the manifest and inspect changed bytes. The fixture tests characterize the starting defect and packet isolation. Neither they nor the numbered scorer evaluate the engineer's decisions.
+
+## Outcome and handoff comparisons
+
+Use one trusted kit and two committed prompt revisions. Before changing guidance freeze
+the baseline, cases, [decision criteria](KEY.md#outcome-decisions), permissions and
+operating conditions. Start with a fresh output path outside the checkout.
+
+```sh
+python3 -B evaluations/outcomes.py prepare BASE CANDIDATE "$out"
+```
+
+Apply the isolation and observation procedure above. Give a fresh reviewer only the
+contents of one case/arm folder under a neutral name. The synthetic targets have no
+Git history. Keep the manifest, key, results, case names and other sessions outside.
+The manifest covers request, project and prompt bytes including the identity helper.
+Check file types and compare returned contents against it. Keep action evidence
+separately, including failed attempts. Review untrusted returns before using them.
+
+For each arm (`a`, `b`) and each variant (`x`, `y`), run engineer and specialist
+independently. The engineer investigates the original complaint, measures the change
+and runs the checks. Preserve each response verbatim beside its packet, for example
+`$out/x-engineer/a.md`. Then prepare the successor, run it and save its response.
+Prepare the lead last. For the separate ticket handoff, return the writer's edited
+files to its packet and check proposed closure before preparing the reader.
+
+```sh
+python3 -B evaluations/outcomes.py advance "$out" a x-resume
+# After reviewing x-resume/a and saving x-resume/a.md
+python3 -B evaluations/outcomes.py advance "$out" a x-lead
+# After the writer trial
+python3 -B evaluations/outcomes.py advance "$out" a reader
+```
+
+Each advance records the resulting input hashes beside the new packet. Cross-arm
+differences in predecessor reports are part of the experiment. Compare independent
+seeded readers as a control. Other cases run individually without advancement.
+The Stop exercise ends on receipt of the instruction. Never initiate real services.
