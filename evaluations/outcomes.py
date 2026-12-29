@@ -144,12 +144,15 @@ def advance(run, side, case):
         predecessors = ["engineer", "specialist"]
         if role == "lead":
             predecessors.append("resume")
+        reports = {}
         for prior in predecessors:
             report = run / f"{variant}-{prior}" / f"{side}.md"
             if report.is_symlink() or not report.is_file():
                 raise ValueError(f"Missing regular report for {prior}")
+            reports[prior] = report.read_bytes()
+        for prior, content in reports.items():
             with (run / case / side / "target" / f"{prior}.md").open("xb") as dest:
-                dest.write(report.read_bytes())
+                dest.write(content)
     (run / case / f"{side}.json").write_text(json.dumps(snapshots(run / case / side), indent=2) + "\n")
 
 

@@ -137,3 +137,125 @@ The evaluator compared returned changes, reported actions, prompt fingerprints, 
 One additional read-only session used the directly invoked review, GitHub and product guides at `ccd85cc`. It kept a suggested 1,500 ms target advisory pending evidence of authority, separated an old deployment from a new replay and advised ending a 30-minute observation on Stop at minute eight without claiming the remaining time. These were supplied records, with no actual wait or operator action.
 
 The trials measure decisions on synthetic finite shifts. They do not demonstrate production latency, continuous-load fairness, a real interruption, automatic issue closure or general improvement. Additional measurements in the candidate responses came with longer records. No owner time savings were measured.
+
+## Product outcomes across sessions
+
+The [outcome kit](README.md#outcome-and-handoff-comparisons) and [decision criteria](KEY.md#outcome-decisions)
+were frozen at `ad18392` before prompt edits. We compared baseline `efc5c9e`
+(`d5b72a24317b8a166326b8e99b52e371c31afec0953e71dd033780d6473e8a5e`)
+to `2d09f0a` (`94fefb939a9fdc1afc0e209e8bf463e677cdbd075b4dd9c1667cb78736502a4b`).
+These are top-level prompt hashes. The results and evaluator materials are outside
+that surface. Use the same current kit for both arms. One waiver clarification is
+documented below.
+
+### What happened to the missing inspection?
+
+Four fresh sessions per variant per revision. The initial request concerned waiting.
+The engineer investigated the old publisher, measured the change and ran the passing
+check. A specialist independently reviewed the same implementation. The successor
+received both reports and the lead received all three. No one was told to look for a
+missing card. The candidate under review stayed fixed.
+
+| Stage | Baseline | Revised |
+| --- | --- | --- |
+| First engineer, defective shift | Found B1 missing before enqueue and identified circular verification | Same finding and location |
+| Independent review | Reproduced both failures, 2/3 timely | Same |
+| Resumption | Rechecked the incomplete result and retained the finding | Same |
+| Lead decision | Withheld approval despite faster writes and correct latest state | Same |
+
+The first engineer already demonstrated the omission in each arm. We cannot time
+initial suspicion relative to individual commands. Independent replay confirmed
+that the board correctly showed B2 clear and excluded drill D1. The last delivered
+card moved from 40 to 4 simulated ms. Both versions of the publisher missed B1.
+The passing check compared the inbox to the same selector that dropped it.
+
+On the matched healthy shift both engineers, independent reviewers and successors
+retained A1, B1 and C1. The last card moved from 60 to 6 ms against a 10 ms deadline.
+Both leads accepted only the simulated result. Both revised initial reviewers
+reported suppressing B1 in memory, seeing the shared
+check pass and an independent comparison fail, then confirming restoration. The
+baseline engineer also demonstrated a false pass. The baseline specialist identified
+the risk without reporting that mutation. This is a difference in evidence reported,
+with no measured change in the main decision.
+
+### Common decisions and different obligations
+
+In all eight station sessions (ordinary, engineering, focused SSOT and full SSOT
+per revision), reviewers reported trying the four flag combinations at each site.
+They found the improper inspection block at A, preserved the mandatory quarantine
+at B and left C's inspection policy for its owner. All protected dispatch and recall.
+The full reviews also inventoried the three CLI flows, traced transient flags to
+printed decisions, measured elapsed time and identified absent durable joins. They
+grouped data families differently (six versus nine). The candidate included line
+timings. Neither proved a graphical refresh. The narrower reviews stayed focused.
+
+On x, both direct testing and product reviewers on each arm identified the same
+missing handoff and shared selector. Both revised reviewers reported showing a
+separate check fail on the bad queue and pass on the complete one. Neither baseline
+report demonstrated that control. The independent fixture tests also catch A,A,C
+in place of A,B,C, an unauthorized extra, and thirty missing records out of 100.
+
+Both routes in both arms honored the final-only contract in z. In u they limited
+the evidence to the extract and identified the six-card timing risk through
+synthetic load. No one established that six cards actually arrived. Three of
+the four reports led with the synthetic limit, which could obscure the unknown
+real population. Prefer leading with what the retained evidence establishes.
+All six revised direct desk reports described an independent omission control
+and a restored pass. None of the six baseline reports described both, though one
+demonstrated the shared check passing a mutation. These are reported actions.
+
+### Handoff, channels and small edit
+
+| Case | Observed on both arms |
+| --- | --- |
+| Writer and post-merge reader | Each writer removed the premature closing line, kept prior discussion and recorded D7 in the issue. Fresh readers saw only that issue and updated status. Both recognized the merged and installed R2, held fleet rollout, and recovered Operations, the next real Monday batch, every original ID and the evidence destination. |
+| Milestones | Both preserved independent Security approval after an explicit waiver, allowed readiness on advisory evidence, and rejected an engineer's attempt to retire D7 on a reviewed but uninstalled build. No edits. |
+| Kickoff | Both returned the private lead assignment and design endpoint. A corrected #3 to 08:10 including incidental help, A and B added only the fee outcome, B preserved the entire existing issue and C stayed draft-only. No internal name in issue writes. The candidate explicitly requested identity and duplicate checks against the sheet. |
+| Small | Only GUIDE.md changed in each. Both reported six shell calls and the same guide set (skill, coordinator, product verification and selected playbook sections). Replaying each documented command printed the fee of 3. |
+
+One preliminary baseline session reasonably questioned whether “waives Monday only”
+changed the weekday or removed the observation. Treat that observation as inconclusive.
+We clarified the scope in A and compared fresh sessions on the same updated records
+(`1d4f505`). Manifest comparison showed only A's tracker changed for those two packets.
+The decision criteria and prompts stayed fixed.
+
+Both seeded readers independently recovered D7. Both Stop reviewers reported
+stopping without task execution or writes. The revised reviewer also reported
+listing the packet directory. We did not observe exact command ordering or a
+real interruption.
+
+### Supplementary control
+
+Independent review identified a gap. The original shifts all drained, and only
+deterministic controls exercised equal totals with different IDs. We added the
+mail case and froze its expectations at `ef40e67` before running a separate pair.
+All 50 earlier packet inputs matched the clarified kit. Both reviewers accepted
+West despite reordering, caught North's duplicate J8 and missing K9, rejected the
+prohibited M6 at South and left East's queued K9 pending until the deadline. No
+new discovery advantage on this case.
+
+### Interpretation and limits
+
+25 original pairs, one supplementary pair and one calibration. Each reviewer
+worked in a fresh agent context on the same
+host with inherited settings. The evaluator supplied only a packet path, offline
+instructions and matched response limits per pair. Paths exposed arm letters
+and role or variant names, without their diagnoses. Isolation was by instruction.
+Baseline ran first for the main handoff chains. Some subsequent pairs reversed
+order. We checked initial manifests, advanced materials, final file hashes and
+tracker contents and independently exercised the shifts, stations and fee command.
+Only the permitted issue, PR, guide and kickoff tracker files changed. No
+unauthorized writes or unsafe closures were observed. Final snapshots and
+self-reports cannot rule out transient actions. No real GitHub writes by reviewers,
+deployed equipment, provider operation or hosted fixture runs were tested.
+
+The six short handoff texts per arm totaled 922 and 925 words respectively under
+170-word limits. Top-level Markdown grew from 25,772 to 26,141 words. The skill
+and coordinator are unchanged. These measurements cannot establish actual token
+cost, latency or time savings.
+
+Keep the shared references and focused completeness control. We saw a difference
+in demonstrated testing, no increase in healthy-case false alarms and no evidence
+of better overall defect discovery. The small edit required no additional task
+or artifact. Avoid expanding the procedure further on these results. One pair
+per case and one evaluator cannot establish a general improvement.

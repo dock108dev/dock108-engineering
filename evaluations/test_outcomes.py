@@ -33,7 +33,11 @@ class PacketTests(unittest.TestCase):
                 self.assertEqual({n for n in files.keys() | other.keys()
                                   if files.get(n) != other.get(n)},
                                  {"prompts/SKILL.md"} if key.endswith("a") else set())
-            for role in ("engineer", "specialist", "resume"):
+            (out / "x-engineer/a.md").write_text("engineer")
+            with self.assertRaisesRegex(ValueError, "specialist"):
+                advance(out, "a", "x-resume")
+            self.assertEqual(snapshots(out / "x-resume/a"), manifest["x-resume/a"]["files"])
+            for role in ("specialist", "resume"):
                 (out / f"x-{role}/a.md").write_text(role)
             self.assertIn("target/RUN.md", manifest["mail/a"]["files"])
             advance(out, "a", "x-resume")
