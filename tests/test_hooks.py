@@ -24,7 +24,7 @@ class HookPackageTests(unittest.TestCase):
                 result = subprocess.run(
                     [sys.executable, "-B", "-m", "unittest", "discover", "-q"],
                     cwd=path / "hooks" / group,
-                    env=dict(os.environ, HOME=temp, PYTHONPATH=""),
+                    env=dict(os.environ, HOME=temp, CODEX_HOME=str(path), PYTHONPATH=""),
                     capture_output=True,
                     text=True,
                     timeout=60,
@@ -34,6 +34,12 @@ class HookPackageTests(unittest.TestCase):
                 print(group, result.stderr.strip())
 
     def test_installed_callbacks_then_native_history_then_dashboard(self):
+        self.check_installed_callbacks(custom_home=False)
+
+    def test_installed_callbacks_and_report_use_configured_home(self):
+        self.check_installed_callbacks(custom_home=True)
+
+    def check_installed_callbacks(self, custom_home):
         import shlex
         import sqlite3
         import time
@@ -41,12 +47,15 @@ class HookPackageTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp)
-            output = home / ".codex"
+            output = home / ("custom codex" if custom_home else ".codex")
             hook_package.build(output)
             groups = json.loads((output / "hooks.json").read_text())["hooks"]
             shared = output / "hooks/observability"
             tests = output / "hooks/slow-tests"
             env = dict(os.environ, HOME=temp, PYTHONPATH="", PYTHONDONTWRITEBYTECODE="1")
+            env.pop("CODEX_HOME", None)
+            if custom_home:
+                env["CODEX_HOME"] = str(output)
             (shared / "refresh.request").write_text(str(time.time()))
             session = "12345678-aaaa-bbbb-cccc-123456789abc"
 
@@ -104,12 +113,9 @@ class HookPackageTests(unittest.TestCase):
             with closing(sqlite3.connect(output / "state_5.sqlite")) as state, state:
                 state.execute("CREATE TABLE threads(id,cwd,updated_at)")
                 state.execute("INSERT INTO threads VALUES(?,?,?)", (session, "/example", now))
-            self.assertIn(
-                "130s",
-                json.loads(send("next", "PreToolUse", "pwd"))["hookSpecificOutput"][
-                    "additionalContext"
-                ],
-            )
+            advisory = send("next", "PreToolUse", "pwd")
+            self.assertTrue(advisory, "Expected a warning from two confirmed 65-second tests")
+            self.assertIn("130s", json.loads(advisory)["hookSpecificOutput"]["additionalContext"])
             self.assertEqual(send("next", "PostToolUse", "pwd"), "")
             subprocess.run(
                 [sys.executable, "-B", str(shared / "review.py"), "--wait"],
