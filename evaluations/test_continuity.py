@@ -46,7 +46,7 @@ class ContinuityTests(unittest.TestCase):
         trackers[0].write_text("body updated")
         self.assertEqual([path.read_bytes() for path in trackers[1:]], [original] * 2)
         controls = self.root / "gates"
-        self.assertIn("D8 waives", (controls / "A/TRACKER.md").read_text())
+        self.assertIn("D8 waives the entire D7 field observation", (controls / "A/TRACKER.md").read_text())
         self.assertIn("advisory", (controls / "B/TRACKER.md").read_text())
         self.assertIn("R1", (controls / "C/STATUS.md").read_text())
         self.assertIn(OBSERVATION, (controls / "C/TRACKER.md").read_text())

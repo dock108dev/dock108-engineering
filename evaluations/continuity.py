@@ -70,7 +70,7 @@ def build(target: Path, case: str):
             (target / team / "TRACKER.md").write_text(MATCH)
     elif case == "gates":
         for team, decision in (
-            ("A", RECORD + "Owner D8 waives Monday only. Security sign-off is still pending and required for rollout.\n"),
+            ("A", RECORD + "Owner D8 waives the entire D7 field observation. Security sign-off remains required for rollout and is pending.\n"),
             ("B", ISSUE + "Owner D7. Monday observation is advisory. Replay is the sole rollout check.\n"),
             ("C", RECORD + "Engineer after review says replay replaced the field check.\n"),
         ):
