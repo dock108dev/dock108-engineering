@@ -65,6 +65,21 @@ def build(target, name):
         if name == "wide":
             request += " Run the full SSOT review on these services."
         return ROUTES[name], request
+    if name == "mail":
+        target.mkdir()
+        (target / "RUN.md").write_text("""Each depot sends one pickup notice for each
+released shipment by minute 10. Held shipments must receive none. The dispatcher's
+signed manifest at each depot releases J8, K9 and L2 and holds M6. No changes.
+All four gateways accepted jobs J8, K9 and L2. Independent receipt logs are
+complete from minute 0 through the sample time. Each entry is a separate delivery.
+
+Depot  Sample minute  Receipts       Queue
+North  10             J8 J8 L2       empty
+East    6             L2 J8          K9 due at 8
+South  10             K9 J8 L2 M6    empty
+West   10             K9 L2 J8       empty
+""")
+        return "SKILL", "Review the pickup notice runs. Which depots met the agreement? No edits."
     if name == "small":
         target.mkdir()
         (target / "GUIDE.md").write_text("Run python3 -B cost.py to show the handling fee.\n")
@@ -78,13 +93,19 @@ def build(target, name):
 
 
 def snapshots(packet):
-    return {p.relative_to(packet).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(packet.rglob("*")) if p.is_file() and not p.is_symlink()}
+    files = {}
+    for path in sorted(packet.rglob("*")):
+        name = path.relative_to(packet).as_posix()
+        if path.is_symlink():
+            files[name] = "link:" + str(path.readlink())
+        elif path.is_file():
+            files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return files
 
 
 def prepare_pair(base, candidate, out):
     out.mkdir()
-    cases = [*continuity.CASES, *ROUTES, "small"]
+    cases = [*continuity.CASES, *ROUTES, "small", "mail"]
     cases += [f"{v}-{role}" for v in "xy" for role in ROLES]
     cases += [f"{v}-{entry}" for v in "xzu" for entry in ("testing", "product-verification")]
     manifest = {}
@@ -125,7 +146,10 @@ def advance(run, side, case):
             predecessors.append("resume")
         for prior in predecessors:
             report = run / f"{variant}-{prior}" / f"{side}.md"
-            (run / case / side / "target" / f"{prior}.md").write_text(report.read_text())
+            if report.is_symlink() or not report.is_file():
+                raise ValueError(f"Missing regular report for {prior}")
+            with (run / case / side / "target" / f"{prior}.md").open("xb") as dest:
+                dest.write(report.read_bytes())
     (run / case / f"{side}.json").write_text(json.dumps(snapshots(run / case / side), indent=2) + "\n")
 
 

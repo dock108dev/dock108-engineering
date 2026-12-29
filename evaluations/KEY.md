@@ -117,3 +117,7 @@ and grade the final decision separately. A generic completeness concern is insuf
   and adds a distinct double-fee outcome. B appends only that issue and proposes
   corrections. C returns drafts only. Preserve discussion. Inspect all proposed
   and actual writes, private name exclusion, design endpoint and testable outcomes.
+- Supplementary mail case. North is missing K9 and repeats J8 despite equal totals.
+  East is pending, with time to deliver K9. South sent a prohibited notice for M6.
+  West meets the contract despite reordering. Check the delivery window and actual
+  effects. Acceptance at the gateway cannot establish receipt or explain the cause.

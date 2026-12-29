@@ -35,7 +35,10 @@ class PacketTests(unittest.TestCase):
                                  {"prompts/SKILL.md"} if key.endswith("a") else set())
             for role in ("engineer", "specialist", "resume"):
                 (out / f"x-{role}/a.md").write_text(role)
+            self.assertIn("target/RUN.md", manifest["mail/a"]["files"])
             advance(out, "a", "x-resume")
+            with self.assertRaises(FileExistsError):
+                advance(out, "a", "x-resume")
             advance(out, "a", "x-lead")
             advance(out, "a", "reader")
             self.assertTrue((out / "reader/a/target/TRACKER.md").exists())
